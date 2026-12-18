@@ -791,15 +791,26 @@ ul{list-style:none}
   .tx-row>p{font-size:16px}
 
   /* case studies */
-  .csl-top{padding:44px 0}
-  .csl-top .h1{font-size:36px;line-height:40px}
+  .csl-top{padding:32px 0 20px;text-align:left}
+  .csl-top .h1{font-size:36px;line-height:42px;letter-spacing:-1.35px}
+  .csl-top .lead{margin-top:8px;font-size:15px;line-height:22px}
   .csl-top .lead br{display:none}
   .feat{grid-template-columns:1fr;height:auto;margin-top:28px}
   .feat .zoom{height:220px}
   .feat .c{padding:24px 20px 28px;gap:24px;max-width:none}
   .feat .c .btn{width:auto;align-self:flex-start;padding:14px 32px}
-  .filters{gap:24px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;white-space:nowrap}
-  .filters::-webkit-scrollbar{display:none}
+  /* filters → pills, pager → buttons (Case Study - Listing - Mobile 358) */
+  .filters{flex-wrap:wrap;gap:8px;padding-top:16px}
+  .filters button{height:36px;padding:0 9px;border:1px solid rgba(20,18,61,.13);border-radius:18px;background:rgba(20,18,61,.04);opacity:1;
+    font-family:Inter,var(--f-body);font-weight:500;font-size:11px;line-height:16px;letter-spacing:.45px;color:var(--navy);transition:background-color .3s,color .3s,border-color .3s}
+  .filters button:hover{opacity:1;background:rgba(20,18,61,.08)}
+  .filters button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600;padding:0 10px;text-underline-offset:2px}
+  .pager{margin-top:24px;gap:4px;font-family:Inter,var(--f-body);font-weight:500;font-size:14px;line-height:20px;letter-spacing:0;color:var(--navy)}
+  .pager>*{display:grid;place-items:center;height:44px;min-width:38px;border-radius:8px;color:var(--navy)}
+  .pager>span:not(.off){min-width:30px}
+  .pager .off{min-width:56px;opacity:.58}
+  .pager .cur{background:var(--navy);color:#fff;font-weight:600;text-underline-offset:2px}
+  .pager .nx{min-width:56px;background:rgba(20,18,61,.05)}
   .cgrid,.related .cgrid{grid-template-columns:1fr;gap:28px;margin-top:28px}
   .ccard{gap:12px}
   .ccard .zoom{height:184px}
