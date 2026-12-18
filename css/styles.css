@@ -400,6 +400,7 @@ ul{list-style:none}
 .entry .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .chip{flex:none;background:rgba(20,18,61,.1);border-radius:40px;padding:8px 16px 6px;font-size:14px;line-height:1.5;color:var(--navy)}
 .entry .role{font-weight:500;font-size:20px;line-height:1.35;color:var(--dgrey);margin-top:12px}
+.entry .top:last-child{border-bottom:0;padding-bottom:0}
 .entry .top>p{font-size:16px;line-height:1.5;color:var(--grey)}
 .entry ul{list-style:disc;padding-left:24px;font-size:16px;line-height:1.5}
 .entry li+li{margin-top:8px}
@@ -716,16 +717,21 @@ ul{list-style:none}
   .xstats .row{flex-direction:column;gap:16px;padding:28px 0}
   .xintro{padding:44px 0}
   .xintro .right .btn{width:100%}
-  .career{margin:20px 0;border-radius:0;height:auto;padding:44px 20px}
-  .career .left{gap:24px}
-  .tl{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin-right:-20px}
-  .tl::-webkit-scrollbar{display:none}
-  .tl button{flex:none;border-left:0;border-bottom:2px solid var(--lgrey)}
-  .tl button.on{border-color:var(--navy)}
-  .entries{max-height:none;overflow:visible;padding-bottom:0}
-  .entry{padding:24px 20px}
-  .entry .hd{flex-direction:column;gap:8px}
-  .entry .role{font-size:17px}
+  /* career → vertical timeline + stacked entries (Figma: Experience - Mobile 358) */
+  .career{margin:8px;border-radius:8px;height:auto;padding:16px 16px 29px;gap:28px}
+  .career .left{gap:20px}
+  .career .left .h3{line-height:1;letter-spacing:-.72px}
+  .tl{flex-direction:column;gap:12px}
+  .tl button{border-left:2px solid var(--lgrey);padding:2px 11px 0;gap:4px}
+  .tl button.on{background:#fff;border-color:var(--navy);padding:14px 11px 8px}
+  .tl button .eyebrow{font-size:14px}
+  .entries{max-height:none;overflow:visible;padding-bottom:0;gap:20px}
+  .entry{padding:16px;gap:13px;scroll-margin-top:88px}
+  .entry .top{padding-bottom:16px;gap:20px}
+  .entry .hd{flex-direction:column;align-items:flex-start;gap:8px}
+  .entry .hd .h4{font-size:24px;line-height:30px;letter-spacing:-.72px}
+  .chip{background:#edf0f5;border-radius:13px;padding:5px 10px;font-weight:600;font-size:12px;line-height:16px}
+  .entry .role{font-size:18px;margin-top:12px}
   .tx{padding:44px 0}
   .tx-row{flex-direction:column;gap:12px;padding:20px 0;min-height:0}
   .tx-row>p{font-size:16px}
