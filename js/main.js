@@ -99,6 +99,24 @@
     build();
   });
 
+  // journey slider (about)
+  $$('.jslider').forEach(sl => {
+    const slides = $$('.jslide', sl), dots = $('.jdots', sl), prev = $('.prev', sl), next = $('.next', sl);
+    let i = 0;
+    slides.forEach((_, n) => { const b = d.createElement('button'); b.setAttribute('aria-label', 'Stage ' + (n + 1)); b.onclick = () => show(n); dots.append(b); });
+    const show = n => {
+      i = Math.max(0, Math.min(slides.length - 1, n));
+      slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k !== i); });
+      [...dots.children].forEach((b, k) => b.classList.toggle('on', k === i));
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    };
+    prev.onclick = () => show(i - 1); next.onclick = () => show(i + 1);
+    let x0 = null;
+    sl.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+    sl.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; });
+    show(0);
+  });
+
   // tabs (advisory practice areas)
   $$('[data-tabs]').forEach(w => {
     const btns = $$('.tabs button', w), panels = $$('.tpanel', w);

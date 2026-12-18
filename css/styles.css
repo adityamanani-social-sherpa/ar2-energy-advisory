@@ -275,6 +275,23 @@ ul{list-style:none}
 .journey .inner{padding:60px 60px}
 .jgrid{display:grid;grid-template-columns:1fr 1fr;gap:120px;align-items:center;margin-top:60px}
 .jimg{height:494px}
+.jslider{display:grid}
+.jslide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s var(--ease-out),visibility 0s .7s}
+.jslide.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease-out)}
+.jslide .jimg img{transform:scale(1.06);transition:transform 1.4s var(--ease-out)}
+.jslide.on .jimg img{transform:scale(1)}
+.jslide .jtext{transform:translateY(16px);transition:transform .8s var(--ease-out)}
+.jslide.on .jtext{transform:none}
+.jctrls{display:flex;justify-content:space-between;align-items:center;margin-top:40px}
+.jdots{display:flex;gap:8px}
+.jdots button{width:8px;height:8px;border-radius:40px;background:var(--navy);opacity:.3;transition:width .45s var(--ease),opacity .3s}
+.jdots button.on{width:40px;opacity:1}
+.jarrows{display:flex;gap:16px}
+.jarrows button{width:24px;height:24px;transition:opacity .3s,transform .3s}
+.jarrows button img{width:100%;height:100%}
+.jarrows .prev img{transform:scaleX(-1)}
+.jarrows button:disabled{opacity:.3;cursor:default}
+.jarrows .next:not(:disabled):hover{transform:translateX(3px)}.jarrows .prev:not(:disabled):hover{transform:translateX(-3px)}
 .jtext{display:flex;flex-direction:column;gap:8px}
 .jtext .b2{opacity:.75;color:var(--dgrey)}
 .jtext .b2 p+p{margin-top:27px}
@@ -645,11 +662,11 @@ ul{list-style:none}
   .fmeta{flex-direction:column;gap:7px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(20,18,61,.14);font-size:12px;line-height:18px}
 
   /* about */
-  .ab-hero{height:auto;padding:0;display:flex;flex-direction:column-reverse}
-  .ab-portrait{position:relative;left:auto;top:auto;height:360px;border-radius:0}
-  .ab-portrait img{width:100%;height:118%;top:-14%;left:0;transform:scale(1.06)}
+  .ab-hero{height:auto;padding:32px 0 0;display:flex;flex-direction:column}
+  .ab-portrait{position:relative;left:auto;right:auto;top:auto;margin:0 20px;height:336px;border-radius:8px}
+  .ab-portrait img{width:336px;height:100%;top:0;left:-9px;object-fit:cover;transform:scale(1.06)}
   .loaded .ab-portrait img{transform:none}
-  .ab-content{position:relative;left:auto;top:auto;width:auto;padding:44px 20px;gap:28px}
+  .ab-content{position:relative;left:auto;top:auto;width:auto;padding:28px 20px 17px;gap:28px}
   .ab-content .h1{font-size:32px;line-height:34px;letter-spacing:-.9px}
   .ab-content .sub{font-size:16px;line-height:24px}
   .ab-intro{padding:44px 0;gap:32px}
@@ -657,12 +674,22 @@ ul{list-style:none}
   .intro-copy p:first-child{font-size:18px}
   .creds{grid-template-columns:1fr;gap:20px}
   .journey .inner,.edu .inner,.bexp .inner,.practice .inner{padding:44px 20px}
-  .jgrid{margin-top:28px}
-  .jimg{height:240px}
-  .works{padding:44px 0}
-  .quote{padding-top:24px}
-  .works .left .btn{width:100%}
-  .pcards>div{gap:16px}
+  .journey{margin:8px}.journey .inner{padding:16px}
+  .jslider{margin-top:20px}
+  .jgrid{margin-top:0;gap:20px}
+  .jimg{height:264px}
+  .jtext{gap:8px}.jtext .h4{font-size:24px;line-height:30px}
+  .jtext .b2 p+p{margin-top:24px}
+  .jctrls{margin-top:26px;padding-bottom:8px}
+  .jdots{gap:6px}.jdots button{width:6px;height:6px}.jdots button.on{width:18px}
+  .jarrows{gap:12px}.jarrows button{width:18px;height:18px}
+  .works{padding:44px 0;display:flex;flex-direction:column;gap:0}
+  .works .left{display:contents}
+  .works .left>.stack{order:1}
+  .pcards{order:2;margin-top:36px;display:flex;flex-direction:column;gap:28px}
+  .pcards>div{gap:12px;padding:0;border:0}
+  .quote{order:3;padding-top:28px;margin-top:0}
+  .works .left .btn{order:4;width:100%;margin-top:28px}
   .pcards h3{margin-bottom:8px;font-size:18px}
   .markets{padding:44px 0 0}
   .mgrid .left{gap:24px}

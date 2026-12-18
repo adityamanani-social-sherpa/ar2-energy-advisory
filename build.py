@@ -195,6 +195,26 @@ home = hero("hero-home","home-hero.jpg","",
 page("index.html","AR2 Energy Advisory | Alvaro Ruiz — Board Director &amp; Strategic Advisor","Governance, capital and growth, from the boardroom to the deal table. Independent board service and energy advisory from Alvaro Ruiz.","index.html",home)
 
 # ================= ABOUT =================
+JOURNEY_STAGES = [
+ ("journey.jpg","01. Engineering &amp; Early Foundations",
+  ["Alvaro began his career as an engineer with Spain's CYS Telecommunications, progressing into business leadership and helping establish the company's infrastructure in Brazil on behalf of Telefónica.",
+   "This early experience established the foundation for his international career, combining technical understanding with commercial and operational responsibilities."]),
+ ("sol-crossborder.jpg","02. Building Businesses Across Markets",
+  ["At URSAT Communications &amp; Services, Alvaro contributed to early-stage business strategy and market development for satellite-based telemetry and tele-control networks, with corporate and subsidiary board engagement.",
+   "Alongside his role at Vishay Intertechnology, these years broadened his commercial and international perspective across technology and industrial markets."]),
+ ("cs-platform.jpg","03. Environmental Services &amp; US Expansion",
+  ["At Grupo FCC, Alvaro led the operational restructuring of a $30M regional industrial waste management division in Northern Spain, reducing operating expenditure by 20%.",
+   "He then moved to the US, where he scouted and orchestrated the $182M acquisition of Hydrocarbon Recovery Services from Siemens and served on the board of FCC Environmental USA."]),
+ ("cs-transform.jpg","04. Public-Company Strategy &amp; Transformation",
+  ["As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, Alvaro helped transition the business toward alternative fuels, tripling revenues.",
+   "He led preferred capital raises and recapitalization initiatives, including a $500 million capital stack with BlackRock and Macquarie."]),
+ ("gov-board.jpg","05. Board Leadership &amp; Independent Advisory",
+  ["When Vertex entered Chapter 11, Alvaro served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners.",
+   "Today, as an NACD-certified director and founder of AR2 Energy Advisory, he brings this experience to boards and leadership teams navigating growth and change."]),
+]
+JOURNEY = "".join(f'''<div class="jslide{" on" if n==0 else ""}" aria-hidden="{"false" if n==0 else "true"}"><div class="jgrid"><div class="jimg zoom"><img src="img/{img}" alt="" loading="lazy"></div>
+    <div class="jtext"><h3 class="h4">{t}</h3><div class="b2">{"".join(f"<p>{x}</p>" for x in ps)}</div></div></div></div>''' for n,(img,t,ps) in enumerate(JOURNEY_STAGES))
+
 about = f'''<section class="ab-hero">
   <div class="ab-portrait"><img src="img/portrait-about.jpg" alt="Alvaro Ruiz" fetchpriority="high"></div>
   <div class="ab-content">
@@ -216,8 +236,9 @@ about = f'''<section class="ab-hero">
 </section>
 <section class="panel journey"><div class="inner">
   {shead("PROFESSIONAL JOURNEY","From engineering foundations to enterprise leadership.","Alvaro's career has taken him across industries, markets and business environments, providing a broad perspective on how organizations operate, evolve and create value.",w="w577",tight=False)}
-  <div class="jgrid"><div class="jimg zoom" data-r="scale"><img src="img/journey.jpg" alt="" loading="lazy"></div>
-    <div class="jtext" data-r><h3 class="h4">01. Engineering &amp; Early Foundations</h3><div class="b2"><p>Alvaro began his career as an engineer with Spain's CYS Telecommunications, progressing into business leadership and helping establish the company's infrastructure in Brazil on behalf of Telefónica.</p><p>This early experience established the foundation for his international career, combining technical understanding with commercial and operational responsibilities.</p></div></div></div>
+  <div class="jslider" data-r>{JOURNEY}
+    <div class="jctrls"><div class="jdots"></div><div class="jarrows"><button class="prev" aria-label="Previous stage"><img src="icons/arrow-right.svg" alt=""></button><button class="next" aria-label="Next stage"><img src="icons/arrow-right.svg" alt=""></button></div></div>
+  </div>
 </div></section>
 <section class="wrap works">
   <div class="left" data-r><div class="stack g24"><p class="eyebrow">BOARDROOM APPROACH</p><h2 class="h3">How Alvaro Works</h2><p class="lead">Alvaro's approach is shaped by experience across the boardroom, executive leadership and complex business transactions. He brings together strategic thinking, financial understanding and operational experience to assess challenges from multiple perspectives.</p></div>
