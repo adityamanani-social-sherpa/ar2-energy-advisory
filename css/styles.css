@@ -179,7 +179,7 @@ ul{list-style:none}
 .sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .sol-card{display:flex;flex-direction:column;gap:24px}
 .sol-media{position:relative;aspect-ratio:410.67/314;border-radius:8px;overflow:hidden;background:var(--off)}
-.sol-media .zoom{position:absolute;left:50%;top:0;width:73.54%;height:73.57%;transform:translateX(-50%);background:#d9d9d9}
+.sol-media .zoom{position:absolute;inset:0;width:100%;height:100%;background:#d9d9d9}
 .sol-card h3{font-weight:500;font-size:20px;line-height:1.35}
 .sol-card p{font-size:18px;line-height:1.5;color:var(--dgrey);opacity:.75}
 .sol-card .txt{display:flex;flex-direction:column;gap:24px;margin-top:8px}
