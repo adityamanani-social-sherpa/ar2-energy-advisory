@@ -256,8 +256,8 @@ ul{list-style:none}
 /* ---------- about ---------- */
 .ab-hero{position:relative;height:830px;padding-top:80px}
 .ab-portrait{position:absolute;left:calc(50% + 40px);right:0;top:80px;height:730px;background:var(--navy);border-radius:8px 0 0 8px;overflow:hidden}
-.ab-portrait img{position:absolute;left:50%;transform:translateX(-50%) scale(1.06);width:730px;max-width:none;height:113.77%;top:-13.6%;object-fit:cover;transition:transform 2.4s var(--ease-out)}
-.loaded .ab-portrait img{transform:translateX(-50%) scale(1)}
+.ab-portrait img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 25%;transform:scale(1.06);transition:transform 2.4s var(--ease-out)}
+.loaded .ab-portrait img{transform:scale(1)}
 .ab-content{position:absolute;left:80px;top:173px;width:560px;display:flex;flex-direction:column;gap:48px}
 .ab-content .sub{font-weight:500;font-size:20px;line-height:28px;color:var(--dgrey)}
 .ab-intro{padding:70px 0;display:flex;flex-direction:column;gap:64px}
