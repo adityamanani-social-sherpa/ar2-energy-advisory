@@ -834,7 +834,12 @@ ul{list-style:none}
 
   /* contact */
   .contact{padding:44px 0;gap:44px}
-  .contact .left{gap:44px}
+  .contact{display:flex;flex-direction:column;gap:28px;padding:32px 0 20px}
+  .contact .left{display:contents}
+  .contact .left>.stack{order:1}
+  .form{order:2}
+  .direct{order:3;margin:0;gap:24px}
+  .direct ul{gap:20px}
   .direct a{font-size:17px}
   .form{padding:24px 20px;gap:28px}
   .frow{grid-template-columns:1fr;gap:24px}
