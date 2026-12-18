@@ -240,6 +240,7 @@ ul{list-style:none}
 .cta-in .eyebrow{color:var(--off)}
 .cta-copy{display:flex;flex-direction:column;gap:24px;align-items:center}
 .cta-copy h2{font-weight:500;font-size:40px;line-height:1;letter-spacing:-1.2px;color:#fff}
+@media (min-width:1101px){.cta-copy h2.one-line{white-space:nowrap}}
 .cta-copy p{font-size:18px;line-height:1.5;color:var(--lgrey)}
 .cta-copy .btn{--ring:var(--grey)}
 .footer{padding:60px 0 80px}

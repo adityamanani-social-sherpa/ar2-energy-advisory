@@ -55,7 +55,7 @@ def cta(eyebrow, title, text, btn=None, href="contact.html", short=False):
     b = f'<a class="btn btn-sky" href="{href}">{btn}</a>' if btn else ""
     return f'''<section class="cta{" short" if short else ""}" data-r="scale">
   <div class="cta-in">{eb}
-    <div class="cta-copy"><h2>{title}</h2><p>{text}</p>{b}</div>
+    <div class="cta-copy"><h2{' class="one-line"' if len(title) <= 60 else ""}>{title}</h2><p>{text}</p>{b}</div>
   </div>
 </section>
 '''
