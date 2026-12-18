@@ -123,6 +123,14 @@ ul{list-style:none}
 .hero-csi .hero-content{top:calc(50% + 7.5px);width:min(792px,calc(100% - 160px))}
 .hero-csi .hero-copy .sub{max-width:none}
 
+
+/* banner descriptions: true Helvetica Neue Medium (500) on desktop, never the Bold face */
+@font-face{font-family:"AR2 Helvetica Medium";font-weight:500;font-style:normal;
+  src:local("HelveticaNeue-Medium"),local("Helvetica Neue Medium"),local("HelveticaNeueMedium"),local("Helvetica Neue LT Std 65 Medium"),local("HelveticaNeueLTStd-Md"),local("Helvetica Neue LT Pro 65 Medium"),local("HelveticaNeueLTPro-Md")}
+@media (min-width:961px){
+  .hero-copy .sub,.ab-content .sub{font-family:"AR2 Helvetica Medium","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;font-synthesis:none}
+}
+
 /* ---------- section scaffolds ---------- */
 .sec{padding:80px 0}
 .panel{margin:20px;border-radius:8px;background:var(--mist)}
