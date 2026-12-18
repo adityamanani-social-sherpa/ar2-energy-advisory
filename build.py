@@ -334,7 +334,7 @@ adv = hero("hero-adv","adv-hero.jpg","AR2 ENERGY ADVISORY","Strategic perspectiv
 </div></section>
 <section class="wrap process">
   <div class="stack g16" data-r><p class="eyebrow">A PRACTICAL APPROACH</p><h2 class="h3" style="margin-top:8px">From opportunity to informed action.</h2><p class="b2" style="color:var(--dgrey)">Every engagement begins with understanding the business, the opportunity and the decisions ahead.</p></div>
-  <div class="ptrack" data-r><div class="pline"><i></i></div><div class="steps">{"".join(f'<button class="step"><span class="h5">{t}</span><span class="sq"></span><p>{p}</p></button>' for t,p in STEPS)}</div></div>
+  <div class="ptrack" data-r><div class="pline"><i></i></div><div class="steps">{"".join(f'<button class="step"><span class="h5">{t}</span><span class="sq"></span><p>{p}</p></button>' for t,p in STEPS)}</div><div class="pdots">{"".join(f'<button aria-label="Step {i+1}"></button>' for i in range(len(STEPS)))}</div></div>
 </section>
 <section class="sec"><div class="wrap">
   {shead("A CLEAR COMMITMENT TO INDEPENDENCE","Independent judgment. <br>Clearly defined engagements.","Integrity and fiduciary clarity anchor every relationship. Board service and advisory mandates are strictly separated to protect independence.",w="w588",tight=False)}

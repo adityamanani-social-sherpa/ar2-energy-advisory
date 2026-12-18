@@ -376,6 +376,7 @@ ul{list-style:none}
 .step .sq{width:24px;height:24px;border-radius:4px;background:var(--navy);transition:transform .5s var(--ease)}
 .step.on .sq{transform:rotate(45deg) scale(.85)}
 .step p{font-size:18px;line-height:1.5;color:var(--dgrey)}
+.pdots{display:none}
 
 /* ---------- experience ---------- */
 .xstats{padding:20px 0 0}
@@ -693,11 +694,25 @@ ul{list-style:none}
   .tpanel ul{padding-top:20px}
   .process{padding:44px 0}
   .ptrack{margin-top:32px}
+  /* process → swipeable slider (Figma: Advisory Services - Mobile 358) */
+  .ptrack{margin-top:28px}
   .pline{display:none}
-  .steps{flex-direction:column;gap:28px;transform:none!important}
-  .step{flex:auto;opacity:1!important;padding-left:20px;border-left:2px solid var(--lgrey)}
-  .step.on{border-color:var(--navy)}
-  .step p{font-size:16px}
+  .steps{gap:12px;transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-20px;padding-right:44px;scroll-behavior:smooth}
+  .steps::-webkit-scrollbar{display:none}
+  .step{flex:0 0 293px;gap:8px;opacity:.6;scroll-snap-align:start}
+  .step.on,.step.near{opacity:1}.step.near:not(.on){opacity:.6}
+  .step .h5{font-size:20px;line-height:27px;letter-spacing:-.4px}
+  .step .sq{position:relative;background:#64637d;transform:none!important;transition:background-color .4s}
+  .step.on .sq{background:var(--navy)}
+  .step .sq::after,.step .sq::before{content:"";position:absolute;left:24px;top:11px;height:2px}
+  .step .sq::after{width:281px;background:var(--lgrey)}
+  .step .sq::before{z-index:1;width:72px;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease-out) .1s}
+  .step.on .sq::before{transform:scaleX(1)}
+  .step:last-child .sq::after,.step:last-child .sq::before{width:0}
+  .step p{font-size:16px;line-height:1.5;padding-right:6px}
+  .pdots{display:flex;gap:6px;margin-top:20px}
+  .pdots button{width:6px;height:6px;border-radius:30px;background:var(--navy);opacity:.3;transition:opacity .3s,width .45s var(--ease)}
+  .pdots button.on{opacity:1;width:18px}
   .xstats .row{flex-direction:column;gap:16px;padding:28px 0}
   .xintro{padding:44px 0}
   .xintro .right .btn{width:100%}

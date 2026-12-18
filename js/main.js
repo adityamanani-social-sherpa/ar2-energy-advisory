@@ -115,7 +115,7 @@
   $$('.ptrack').forEach(t => {
     const steps = $$('.step', t), row = $('.steps', t), line = $('.pline', t);
     let i = 0, timer;
-    const go = k => {
+    let go = k => {
       i = (k + steps.length) % steps.length;
       steps.forEach((s, n) => { s.classList.toggle('on', n === i); s.classList.toggle('near', n === i + 1); });
       line.style.setProperty('--p', ((i + 1) / steps.length * 100) + '%');
@@ -125,8 +125,18 @@
       }
     };
     const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 4200); };
-    steps.forEach((s, n) => s.addEventListener('click', () => { go(n); auto(); }));
-    new IntersectionObserver(([e]) => e.isIntersecting ? auto() : clearInterval(timer)).observe(t);
+    const dots = $$('.pdots button', t), mobile = () => innerWidth <= 960;
+    const paint = () => dots.forEach((b, n) => b.classList.toggle('on', n === i));
+    const _go = go; go = k => { _go(k); paint(); };
+    // mobile: swipe slider — active step follows scroll position, dots jump to a step
+    const toStep = n => row.scrollTo({ left: steps[n].offsetLeft - row.offsetLeft });
+    row.addEventListener('scroll', () => { if (!mobile()) return;
+      const pitch = steps[1].offsetLeft - steps[0].offsetLeft, max = row.scrollWidth - row.clientWidth - 2;
+      const n = row.scrollLeft >= max ? steps.length - 1 : Math.round(row.scrollLeft / pitch);
+      if (n !== i) go(n); }, { passive: true });
+    dots.forEach((b, n) => b.addEventListener('click', () => { go(n); toStep(n); }));
+    steps.forEach((s, n) => s.addEventListener('click', () => { go(n); if (mobile()) toStep(n); else auto(); }));
+    new IntersectionObserver(([e]) => e.isIntersecting && !mobile() ? auto() : clearInterval(timer)).observe(t);
     go(0);
   });
 
