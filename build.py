@@ -418,6 +418,7 @@ exp = hero("hero-exp","exp-hero.jpg","PROFESSIONAL EXPERIENCE","Experience acros
     cs_card("cs-platform.jpg",["Market expansion","Business development","Strategic partnerships"],"Building a diversified environmental services platform","Following the HRS acquisition, led integration and business development efforts that established a stronger US market presence, developed new service lines and cultivated a $50M long-term project pipeline.",260,True),
     cs_card("cs-recap.jpg",["Capital strategy","Recapitalization","Financial restructuring"],"Strengthening financial position through recapitalization","At Vertex Energy, facilitated preferred equity raises and capital restructuring initiatives to improve liquidity, address legacy debt and support the company's strategic direction."),
   ])}
+  <div class="m-only m-cta"><a class="btn btn-sky t-navy" href="case-studies.html">View All Case Studies</a></div>
 </div></section>
 <section class="wrap tx">
   <div class="stack g12" data-r><p class="eyebrow">SELECTED TRANSACTIONS</p><h2 class="h3" style="margin-top:12px">Experience across acquisitions, capital and strategic partnerships.</h2><p class="lead">Alvaro's transaction experience spans M&amp;A, capital raises, recapitalizations, joint ventures and strategic asset investments.</p></div>
