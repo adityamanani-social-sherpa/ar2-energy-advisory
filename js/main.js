@@ -133,27 +133,38 @@
   $$('.ptrack').forEach(t => {
     const steps = $$('.step', t), row = $('.steps', t), line = $('.pline', t);
     let i = 0, timer;
+    const fill = $('i', line);
+    let centred = false;
+    // desktop: line runs square-to-square inside the moving row; navy fill ends exactly at the active square
+    const layout = () => {
+      if (innerWidth <= 960) { row.style.transform = ''; return; }
+      const sq = steps.map(s => $('.sq', s)), x = sq.map(q => q.offsetLeft), half = sq[0].offsetWidth / 2;
+      line.style.top = (sq[0].offsetTop + half - 1) + 'px';
+      line.style.left = (x[0] + half) + 'px';
+      line.style.width = (x[x.length - 1] - x[0]) + 'px';
+      fill.style.width = i === 0 ? '0px' : (x[i] - x[0] - half) + 'px';
+      // bring the active step to the centre of the section
+      const tx = centred ? t.clientWidth / 2 - (steps[i].offsetLeft + steps[i].offsetWidth / 2) : 0;
+      row.style.transform = `translateX(${tx}px)`;
+    };
     let go = k => {
       i = (k + steps.length) % steps.length;
       steps.forEach((s, n) => { s.classList.toggle('on', n === i); s.classList.toggle('near', n === i + 1); });
-      line.style.setProperty('--p', ((i + 1) / steps.length * 100) + '%');
-      if (innerWidth > 960) {
-        const over = row.scrollWidth - t.clientWidth;
-        row.style.transform = `translateX(${-Math.min(over, steps[i].offsetLeft)}px)`;
-      }
+      layout();
     };
-    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(i + 1), 4200); };
+    addEventListener('resize', layout);
+    const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { centred = true; go(i + 1); }, 4200); };
     const dots = $$('.pdots button', t), mobile = () => innerWidth <= 960;
     const paint = () => dots.forEach((b, n) => b.classList.toggle('on', n === i));
     const _go = go; go = k => { _go(k); paint(); };
     // mobile: swipe slider — active step follows scroll position, dots jump to a step
-    const toStep = n => row.scrollTo({ left: steps[n].offsetLeft - row.offsetLeft });
+    const toStep = n => row.scrollTo({ left: steps[n].offsetLeft - steps[0].offsetLeft });
     row.addEventListener('scroll', () => { if (!mobile()) return;
       const pitch = steps[1].offsetLeft - steps[0].offsetLeft, max = row.scrollWidth - row.clientWidth - 2;
       const n = row.scrollLeft >= max ? steps.length - 1 : Math.round(row.scrollLeft / pitch);
       if (n !== i) go(n); }, { passive: true });
     dots.forEach((b, n) => b.addEventListener('click', () => { go(n); toStep(n); }));
-    steps.forEach((s, n) => s.addEventListener('click', () => { go(n); if (mobile()) toStep(n); else auto(); }));
+    steps.forEach((s, n) => s.addEventListener('click', () => { centred = true; go(n); if (mobile()) toStep(n); else auto(); }));
     new IntersectionObserver(([e]) => e.isIntersecting && !mobile() ? auto() : clearInterval(timer)).observe(t);
     go(0);
   });
