@@ -170,7 +170,7 @@ home = hero("hero-home","home-hero.jpg","",
 </div></section>
 
 <section class="sec"><div class="wrap stack g40">
-  {shead("AR2 ENERGY ADVISORY","Strategic advice for businesses navigating their next move.","At AR2 Energy Advisory, Alvaro helps clients make informed strategic and financial decisions drawing on decades of operating, financial and transaction experience.",'<a class="btn btn-sky ring-light t-navy" href="advisory-services.html">Explore Advisory Services</a>',"w577")}
+  {shead("AR2 ENERGY ADVISORY","Strategic advice for businesses navigating their next move.","At AR2 Energy Advisory, Alvaro helps clients make informed strategic and financial decisions drawing on decades of operating, financial and transaction experience.",'<a class="btn btn-sky ring-light t-navy d-only" href="advisory-services.html">Explore Advisory Services</a>',"w577")}
   <div class="sol-grid" data-stagger>
     {"".join(f'<article class="sol-card card"><a href="advisory-services.html#{a}" class="sol-media"><div class="zoom"><img src="img/{i}" alt="" loading="lazy"></div></a><div><h3>{t}</h3><div class="txt"><p>{p}</p><a class="link" href="advisory-services.html#{a}">Learn More</a></div></div></article>' for i,t,p,a in [
       ("sol-energy.jpg","Energy &amp; Infrastructure","Making complex projects more financeable, structured and investment-ready.","energy"),
@@ -178,16 +178,18 @@ home = hero("hero-home","home-hero.jpg","",
       ("sol-transactions.jpg","Transactions &amp; Deal Brokering","Creating value through the right strategic connections.","transactions"),
       ("sol-interim.jpg","Interim Executive Leadership","Interim C-suite positions and transition roles.","interim")])}
   </div>
+  <div class="m-only m-cta"><a class="btn btn-sky t-navy" href="advisory-services.html">Explore Advisory Services</a></div>
 </div></section>
 
 <section class="sec"><div class="wrap stack g40">
-  {shead("EXPERIENCE IN ACTION","A track record shaped by consequential decisions.","Alvaro navigates complex business challenges, focusing on strategy, finance, and impactful decision-making.",'<a class="btn btn-sky ring-light t-navy" href="case-studies.html">View All Case Studies</a>',"w577")}
+  {shead("EXPERIENCE IN ACTION","A track record shaped by consequential decisions.","Alvaro navigates complex business challenges, focusing on strategy, finance, and impactful decision-making.",'<a class="btn btn-sky ring-light t-navy d-only" href="case-studies.html">View All Case Studies</a>',"w577")}
   {carousel([
     cs_card("cs-chapter11.jpg",["Restructuring","Chapter 11","Ownership transition","Stakeholder alignment"],"Guiding a public company through Chapter 11 and into private equity ownership","As proxy CEO and board member, Alvaro guided a Nasdaq-listed specialty refiner through Chapter 11 reorganization and its transition to private equity ownership.",370),
     cs_card("cs-capital.jpg",["Public-company strategy","Governance","Capital markets"],"Reshaping capital to support the next chapter","Executive experience leading major recapitalization initiatives and navigating complex financing decisions to reposition businesses for their next phase."),
     cs_card("cs-markets.jpg",["Restructuring","Strategic transformation","Stakeholder alignment"],"Connecting strategic opportunities across markets","Experience in acquisitions and cross-border transactions, bringing commercial, financial and strategic perspectives to opportunities across the Americas and Europe.",250,True),
     cs_card("cs-public.jpg",["M&amp;A","Governance","Capital markets"],"Preparing for the demands of public markets","Experience supporting the strategic, financial and organizational considerations involved in public-company environments, including capital markets, governance and investor expectations."),
   ])}
+  <div class="m-only m-cta"><a class="btn btn-sky t-navy" href="case-studies.html">View All Case Studies</a></div>
 </div></section>
 ''' + cta("START A CONVERSATION","Better decisions begin with the right perspective.","Whether you are considering a board appointment, exploring a strategic transaction or navigating your next stage of growth, Alvaro brings the experience and independent judgment to help move the conversation forward.","Get in Touch")
 page("index.html","AR2 Energy Advisory | Alvaro Ruiz — Board Director &amp; Strategic Advisor","Governance, capital and growth, from the boardroom to the deal table. Independent board service and energy advisory from Alvaro Ruiz.","index.html",home)

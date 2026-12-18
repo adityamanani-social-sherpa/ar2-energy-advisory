@@ -16,6 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 ul{list-style:none}
 .wrap{width:min(var(--wrap),100% - var(--pad)*2);margin-inline:auto}
+.m-only{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- type ---------- */
@@ -528,6 +529,8 @@ ul{list-style:none}
 
 /* ---------- mobile (Figma 357) ---------- */
 @media (max-width:960px){
+  .m-only{display:block}.d-only{display:none!important}
+  .m-cta{margin-top:-13px}.m-cta .btn{width:100%}
   :root{--pad:20px}
   body{font-family:Inter,var(--f-body)}
   .btn{font-family:Inter,var(--f-body);font-weight:600;font-size:15px;letter-spacing:0;height:48px;padding:14px;border:0;border-radius:24px}
