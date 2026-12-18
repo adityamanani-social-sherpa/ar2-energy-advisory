@@ -679,6 +679,9 @@ ul{list-style:none}
   .loaded .ab-portrait img{transform:none}
   .ab-content{position:relative;left:auto;top:auto;width:auto;padding:28px 20px 17px;gap:28px}
   .ab-content .h1{font-size:32px;line-height:34px;letter-spacing:-.9px}
+  /* banner headlines: more breathing room between lines on mobile */
+  .hero-copy h1,.hero-home .hero-copy h1,.ab-content .h1{line-height:38px}
+  .contact .left h1.h3{line-height:30px}
   .ab-content .sub{font-size:16px;line-height:24px}
   .ab-intro{padding:44px 0;gap:32px}
   .intro-grid,.works,.mgrid,.jgrid,.split,.bio,.xintro,.edu-grid,.brow,.career,.contact,.diff-grid{grid-template-columns:1fr;gap:28px}
