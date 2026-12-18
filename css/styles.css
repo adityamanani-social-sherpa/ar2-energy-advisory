@@ -708,9 +708,16 @@ ul{list-style:none}
   .split{margin-top:28px}
   .split .zoom{height:240px}
   .plist h3{font-size:18px;margin-bottom:6px}
-  .bio{padding:44px 0}
-  .bio .left{gap:28px}
-  .bio .zoom{height:300px}
+  /* bio: heading → image → description → list (Board Service - Mobile 358) */
+  .bio{padding:44px 0 20px;display:flex;flex-direction:column;gap:0}
+  .bio .left,.bio .left>.stack{display:contents}
+  .bio .left>.stack>.eyebrow{order:1}
+  .bio .left>.stack>.h3{order:2;margin-top:16px!important}
+  .bio .zoom{order:3;height:309px;margin-top:20px}
+  .bio .left>.stack>.lead{order:4;margin-top:20px}
+  .bio .blist{order:5;margin-top:24px}
+  .bio .blist li{padding:12px 0}
+  .joined .bcard .eyebrow[aria-hidden]{display:none}
   .aintro{padding:44px 0}
   .aintro-top{flex-direction:column;align-items:stretch;gap:20px}
   .aintro-top .copy .b1{font-size:18px}
