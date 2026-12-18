@@ -153,6 +153,21 @@
       layout();
     };
     addEventListener('resize', layout);
+    // desktop: Shift + mouse wheel (or a horizontal trackpad swipe) steps through the process
+    let wheelLock = 0, wheelAcc = 0;
+    t.addEventListener('wheel', e => {
+      if (innerWidth <= 960) return;
+      const dx = e.shiftKey ? (e.deltaY || e.deltaX) : e.deltaX;
+      if (!e.shiftKey && Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; // normal vertical scrolling passes through
+      e.preventDefault();
+      const now = Date.now();
+      if (now < wheelLock) return;
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) < 30) return;
+      const n = i + (wheelAcc > 0 ? 1 : -1); wheelAcc = 0;
+      if (n < 0 || n >= steps.length) return;
+      wheelLock = now + 650; centred = true; go(n); auto();
+    }, { passive: false });
     const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => { centred = true; go(i + 1); }, 4200); };
     const dots = $$('.pdots button', t), mobile = () => innerWidth <= 960;
     const paint = () => dots.forEach((b, n) => b.classList.toggle('on', n === i));
