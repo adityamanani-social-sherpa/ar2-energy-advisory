@@ -664,7 +664,7 @@ ul{list-style:none}
   /* about */
   .ab-hero{height:auto;padding:32px 0 0;display:flex;flex-direction:column}
   .ab-portrait{position:relative;left:auto;right:auto;top:auto;margin:0 20px;height:336px;border-radius:8px}
-  .ab-portrait img{width:336px;height:100%;top:0;left:-9px;object-fit:cover;transform:scale(1.06)}
+  .ab-portrait img{width:100%;height:100%;top:0;left:0;object-fit:cover;object-position:50% 20%;transform:scale(1.06)}
   .loaded .ab-portrait img{transform:none}
   .ab-content{position:relative;left:auto;top:auto;width:auto;padding:28px 20px 17px;gap:28px}
   .ab-content .h1{font-size:32px;line-height:34px;letter-spacing:-.9px}
