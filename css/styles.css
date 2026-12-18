@@ -800,7 +800,9 @@ ul{list-style:none}
   .feat .c{padding:24px 20px 28px;gap:24px;max-width:none}
   .feat .c .btn{width:auto;align-self:flex-start;padding:14px 32px}
   /* filters → pills, pager → buttons (Case Study - Listing - Mobile 358) */
-  .filters{flex-wrap:wrap;gap:8px;padding-top:16px}
+  .filters{flex-wrap:nowrap;gap:8px;padding-top:16px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none;white-space:nowrap;scroll-snap-align:start}
   .filters button{height:36px;padding:0 9px;border:1px solid rgba(20,18,61,.13);border-radius:18px;background:rgba(20,18,61,.04);opacity:1;
     font-family:Inter,var(--f-body);font-weight:500;font-size:11px;line-height:16px;letter-spacing:.45px;color:var(--navy);transition:background-color .3s,color .3s,border-color .3s}
   .filters button:hover{opacity:1;background:rgba(20,18,61,.08)}
