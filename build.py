@@ -10,7 +10,7 @@ TEL = "+18326718079"
 LOCATION = "The Woodlands (Houston), TX"
 LINKEDIN = "https://www.linkedin.com/in/alvaro-ruiz-348431"
 BOARD_BIO = "downloads/Alvaro_Ruiz_Board_Bio_2027.docx"
-SHERPA_URL = ""   # TODO: add the Social Sherpa website address to link the footer credit
+SHERPA_URL = "https://www.sherpa.social/"
 BIO_BTN = lambda cls="btn btn-sky": f'<a class="{cls}" href="{BOARD_BIO}" download>Download Board Bio</a>'
 
 NAV = [("index.html","Home"),("about.html","About Alvaro"),("board-service.html","Board Service"),
