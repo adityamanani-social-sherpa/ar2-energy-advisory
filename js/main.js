@@ -178,7 +178,10 @@
       const pitch = steps[1].offsetLeft - steps[0].offsetLeft, max = row.scrollWidth - row.clientWidth - 2;
       const n = row.scrollLeft >= max ? steps.length - 1 : Math.round(row.scrollLeft / pitch);
       if (n !== i) go(n); }, { passive: true });
-    dots.forEach((b, n) => b.addEventListener('click', () => { go(n); toStep(n); }));
+    dots.forEach((b, n) => b.addEventListener('click', () => { centred = true; go(n); if (mobile()) toStep(n); else auto(); }));
+    const arrowGo = d => { const n = Math.max(0, Math.min(steps.length - 1, i + d)); centred = true; go(n); if (mobile()) toStep(n); else auto(); };
+    $('.pctrls .prev', t)?.addEventListener('click', () => arrowGo(-1));
+    $('.pctrls .next', t)?.addEventListener('click', () => arrowGo(1));
     steps.forEach((s, n) => s.addEventListener('click', () => { centred = true; go(n); if (mobile()) toStep(n); else auto(); }));
     new IntersectionObserver(([e]) => e.isIntersecting && !mobile() ? auto() : clearInterval(timer)).observe(t);
     go(0);
@@ -228,19 +231,34 @@
     sel.addEventListener('change', () => sel.classList.toggle('filled', !!sel.value));
     const q = new URLSearchParams(location.search).get('type');
     if (q && [...sel.options].some(o => o.value === q)) { sel.value = q; sel.classList.add('filled'); }
-    form.addEventListener('submit', e => {
+    const started = Date.now(), err = $('.form-err', form), btn = $('button[type=submit]', form);
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (form.classList.contains('sending')) return;
       let ok = true;
       $$('[required]', form).forEach(inp => {
         const f = inp.closest('.field');
-        const valid = inp.type === 'email' ? /^\S+@\S+\.\S+$/.test(inp.value) : inp.value.trim() !== '';
+        const valid = inp.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()) : inp.value.trim() !== '';
         f.classList.toggle('err', !valid); if (!valid) ok = false;
       });
       if (!ok) { $('.field.err input, .field.err select', form)?.focus(); return; }
       const v = n => form.elements[n].value.trim();
-      const body = `Name: ${v('name')}\nOrganization: ${v('org')}\nPhone: ${v('phone')}\nEmail: ${v('email')}\nEnquiry: ${sel.options[sel.selectedIndex].text}\n\n${v('message')}`;
-      location.href = `mailto:contact@ar2energyadvisory.com?subject=${encodeURIComponent('Website enquiry — ' + sel.options[sel.selectedIndex].text)}&body=${encodeURIComponent(body)}`;
-      form.classList.add('sent');
+      const done = () => { form.classList.add('sent'); $('.form-ok', form).focus({ preventScroll: true }); };
+      // spam protection: hidden honeypot field + submissions faster than 3s are bots — pretend success, send nothing
+      if (v('_honey') || Date.now() - started < 3000) { done(); return; }
+      const topic = sel.options[sel.selectedIndex].text;
+      err.hidden = true; form.classList.add('sending'); $('.lbl', btn).textContent = 'Sending…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/' + form.dataset.to, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'Website inquiry — ' + topic, _template: 'table', _captcha: 'false', _replyto: v('email'),
+            Name: v('name'), Email: v('email'), Organization: v('org') || '—', Phone: v('phone') || '—', 'Inquiring about': topic, Message: v('message') || '—' })
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || data.success === false || data.success === 'false') throw new Error(data.message || r.status);
+        done();
+      } catch (_) { err.hidden = false; }
+      finally { form.classList.remove('sending'); $('.lbl', btn).textContent = 'Submit'; }
     });
     $$('input,select,textarea', form).forEach(i => i.addEventListener('input', () => i.closest('.field').classList.remove('err')));
   }

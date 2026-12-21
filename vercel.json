@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "headers": [{"source": "/(img|icons)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]}]
+  "redirects": [
+    {"source": "/case-studies", "destination": "/experience", "permanent": false},
+    {"source": "/case-study", "destination": "/experience", "permanent": false},
+    {"source": "/_archive/(.*)", "destination": "/", "permanent": false}
+  ],
+  "headers": [{"source": "/(img|icons)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+              {"source": "/downloads/(.*)", "headers": [{"key": "Content-Disposition", "value": "attachment"}]}]
 }

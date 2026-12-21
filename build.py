@@ -3,6 +3,16 @@
 from pathlib import Path
 OUT = Path(__file__).parent
 
+# ---- Contact details & links (edit here, used on every page) ----
+EMAIL = "info@ar2energyadvisory.com"
+PHONE = "+1 (832) 671-8079"
+TEL = "+18326718079"
+LOCATION = "The Woodlands (Houston), TX"
+LINKEDIN = "https://www.linkedin.com/in/alvaro-ruiz-348431"
+BOARD_BIO = "downloads/Alvaro_Ruiz_Board_Bio_2027.docx"
+SHERPA_URL = ""   # TODO: add the Social Sherpa website address to link the footer credit
+BIO_BTN = lambda cls="btn btn-sky": f'<a class="{cls}" href="{BOARD_BIO}" download>Download Board Bio</a>'
+
 NAV = [("index.html","Home"),("about.html","About Alvaro"),("board-service.html","Board Service"),
        ("advisory-services.html","Advisory Services"),("experience.html","Experience")]
 
@@ -17,7 +27,8 @@ def head(title, desc):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta name="theme-color" content="#14123d">
-<link rel="icon" href="icons/logo-dark.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700&display=swap" rel="stylesheet">
@@ -60,20 +71,21 @@ def cta(eyebrow, title, text, btn=None, href="contact.html", short=False):
 </section>
 '''
 
-FOOTER = '''<footer class="footer">
+sherpa = f'<a href="{SHERPA_URL}" target="_blank" rel="noopener">Designed by Social Sherpa</a>' if SHERPA_URL else '<p>Designed by Social Sherpa</p>'
+FOOTER = f'''<footer class="footer">
   <div class="wrap">
     <div class="ftop" data-r><a href="index.html" aria-label="AR2 Energy Advisory home"><img class="flogo" src="icons/logo-footer.svg" alt="AR2 Energy Advisory"></a><p>Independent advice. Bankable outcomes.</p></div>
     <div class="fnav" data-stagger>
       <div class="fcol"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Alvaro</a></li><li><a href="board-service.html">Board Service</a></li><li><a href="advisory-services.html">Advisory Services</a></li><li><a href="experience.html">Experience</a></li><li><a href="contact.html">Contact</a></li></ul></div>
       <div class="fcol"><h4>Services</h4><ul><li><a href="board-service.html">Independent Board Service</a></li><li><a href="advisory-services.html#energy">Energy &amp; Infrastructure</a></li><li><a href="advisory-services.html#cross-border">Cross-Border Expansion</a></li><li><a href="advisory-services.html#transactions">Transactions &amp; Deal Brokering</a></li><li><a href="advisory-services.html#interim">Interim Executive Leadership</a></li></ul></div>
-      <div class="fcol"><h4>Industries</h4><ul><li>Oil, Gas &amp; LNG</li><li>Refining &amp; Fuels</li><li>Energy Transition</li><li>Environmental Services</li><li>Industrial Technology</li><li>Infrastructure</li></ul></div>
+      <!-- Industries column hidden for now (QA sheet) -->
       <div class="fcol"><h4>get in touch</h4><ul>
-        <li><a class="ci" href="mailto:alvaro@ar2energyadvisory.com"><span class="ib"><img src="icons/mail.svg" alt=""></span>alvaro@ar2energyadvisory.com</a></li>
-        <li><a class="ci" href="tel:+18326718079"><span class="ib"><img src="icons/call.svg" alt=""></span>+1 832 671 8079</a></li>
-        <li><span class="ci"><span class="ib"><img src="icons/location.svg" alt=""></span>The Woodlands (Houston), TX.</span></li>
-        <li><a class="ci" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="ib"><img src="icons/linkedin.svg" alt=""></span>LinkedIn</a></li></ul></div>
+        <li><a class="ci" href="mailto:{EMAIL}"><span class="ib"><img src="icons/mail.svg" alt=""></span><span class="ct">{EMAIL}</span></a></li>
+        <li><a class="ci" href="tel:{TEL}"><span class="ib"><img src="icons/call.svg" alt=""></span><span class="ct">{PHONE}</span></a></li>
+        <li><span class="ci"><span class="ib"><img src="icons/location.svg" alt=""></span><span class="ct">{LOCATION}</span></span></li>
+        <li><a class="ci" href="{LINKEDIN}" target="_blank" rel="noopener"><span class="ib"><img src="icons/linkedin.svg" alt=""></span><span class="ct">LinkedIn</span></a></li></ul></div>
     </div>
-    <div class="fmeta"><p>© 2026 AR2 Energy Advisory. All Rights Reserved.</p><p>Designed by Social Sherpa</p><a href="#">Privacy Policy</a></div>
+    <div class="fmeta"><p>© 2026 AR2 Energy Advisory. All Rights Reserved.</p>{sherpa}<a href="privacy.html">Privacy Policy</a></div>
   </div>
 </footer>
 </main>
@@ -104,9 +116,21 @@ def shead(eyebrow, title, desc="", btn="", w="", tight=True, h="h3"):
 def tags(lst, tw=250):
     return f'<div class="tags" style="--tw:{tw}px">' + "".join(f'<span class="tag">{t}</span>' for t in lst) + "</div>"
 
-def cs_card(img, tg, title, text, tw=250, dim=False, href="case-study.html"):
-    return f'''<article class="cs-card"><a href="{href}" class="cs-media{" dim" if dim else ""}"><img src="img/{img}" alt="" loading="lazy">{tags(tg, tw)}</a>
-  <div class="t"><h3 class="h6">{title}</h3><div class="more"><p>{text}</p><a class="link navy" href="{href}">Learn More</a></div></div></article>'''
+def cs_card(img, tg, title, text, tw=250, dim=False):
+    return f'''<article class="cs-card"><div class="cs-media{" dim" if dim else ""}"><img src="img/{img}" alt="" loading="lazy">{tags(tg, tw)}</div>
+  <div class="t"><h3 class="h6">{title}</h3><p>{text}</p></div></article>'''
+
+# Experience in Action — six cards, in the client's order (shared by Home and Experience; each page uses its own photos)
+XIA = [
+ (["Restructuring","Chapter 11","Ownership transition"],"Guiding a public company through Chapter 11 and into private equity ownership","As proxy CEO, guided a Nasdaq-listed specialty refiner through a Chapter 11 reorganization and its transition to private equity ownership, and was the only legacy executive retained by the new owners.",330),
+ (["Corporate strategy","Portfolio transformation","Alternative fuels"],"Tripling revenue through strategic transformation","At Vertex Energy, helped lead the transition from a traditional refining business toward a portfolio focused primarily on alternative fuels, contributing to a threefold increase in revenue.",268),
+ (["Capital strategy","Recapitalization","Liquidity"],"Strengthening the balance sheet","Led preferred equity raises and recapitalizations that improved liquidity and supported the company's long-term strategy.",250),
+ (["Joint venture","Marine fuels","Growth"],"Scaling production through a joint venture","Initiated a joint venture that grew compliant marine fuel production fivefold across three sites, supplying 27 ports.",250),
+ (["Integration","M&amp;A","US expansion"],"Integrating a major US acquisition","Led the integration of a US business with more than 250 employees across 23 states, developing new service lines and a long-term project pipeline.",250),
+ (["Operational restructuring","P&amp;L management","Turnaround"],"Returning an underperforming business to profitability","Restructured a regional industrial waste division across eight profit centers, cutting operating costs by 20% and restoring profitability.",250),
+]
+def xia_cards(imgs):
+    return [cs_card(img, tg, t, d, tw, True) for img,(tg,t,d,tw) in zip(imgs, XIA)]
 
 def carousel(items):
     return f'''<div class="carousel" data-r><div class="track">{"".join(items)}</div>
@@ -123,16 +147,20 @@ def page(name, title, desc, active, body, dark=False):
     (OUT/name).write_text(head(title, desc) + header(active, dark) + body + FOOTER)
 
 # ================= HOME =================
-ACC = [
- ("1. Public-Company Readiness","Supporting organizations preparing for public listings, greater scrutiny and the demands of public-company governance."),
- ("2. Scaling &amp; Capital Strategy","Evaluating growth opportunities, capital allocation and financing strategies."),
- ("3. Finance, Audit &amp; Risk Oversight","Bringing financial understanding and operational insight to risk and performance oversight."),
- ("4. M&amp;A &amp; Strategic Transactions","Supporting acquisition strategy, transaction evaluation and long-term value creation."),
- ("5. Regulatory &amp; Stakeholder Relations","Understanding regulatory environments and stakeholder relationships that influence business strategy."),
- ("6. Energy &amp; The Energy Transition","Three decades across refining, fuels and environmental services, from conventional operations to alternative fuels."),
- ("7. Cross-Border Expansion","Connecting businesses across the US, Spain and Europe, with experience across Latin America."),
- ("8. Restructuring &amp; Ownership Transitions","Guiding companies through recapitalization, Chapter 11 reorganization and the move to private equity ownership."),
+# Board contribution — 8 areas, same wording on Home (accordion) and Board Service (carousel)
+BOARD_AREAS = [
+ ("Public-Company Readiness","Preparing organizations for public markets, stronger governance and investor expectations.","bc-public.jpg"),
+ ("Scaling &amp; Capital Strategy","Evaluating growth opportunities, capital allocation and financing strategies.","bc-scaling.jpg"),
+ ("Finance, Audit &amp; Risk Oversight","Bringing financial understanding and operational insight to risk and performance oversight.","bc-finance.jpg"),
+ ("M&amp;A &amp; Strategic Transactions","Supporting acquisition strategy, transaction evaluation and long-term value creation.","bc-ma.jpg"),
+ ("Regulatory &amp; Government Relations","Understanding regulatory environments and stakeholder relationships that influence business strategy.","bc-regulatory.jpg"),
+ ("Energy &amp; The Energy Transition","Three decades across refining, fuels and environmental services, from conventional operations to alternative fuels.","bc-energy.jpg"),
+ ("Cross-Border Expansion","Connecting businesses across the US, Spain, the rest of Europe and Latin America.","bc-crossborder.jpg"),
+ ("Restructuring &amp; Ownership Transitions","Guiding companies through recapitalization, Chapter 11 reorganization and the move to private equity ownership.","csl-4.jpg"),
 ]
+# Key facts strip (Experience page, carried to Home)
+KEY_FACTS = [("Experience","30+ years"),("Lifecycle","Startup to public company to restructuring"),("Transactions","M&amp;A &amp; joint ventures"),("Special situations","Turnarounds &amp; Chapter 11"),("Bilingual","EN/ES")]
+ACC = [(f"{n}. {t}", d) for n,(t,d,_) in enumerate(BOARD_AREAS, 1)]
 acc = "".join(f'''<div class="acc-item{" open" if i==0 else ""}"><button class="acc-btn" aria-expanded="{"true" if i==0 else "false"}">{t}<img src="icons/{"minus" if i==0 else "plus"}.svg" alt=""></button><div class="acc-panel"><div><p>{d}</p></div></div></div>''' for i,(t,d) in enumerate(ACC))
 
 home = hero("hero-home","home-hero.jpg","",
@@ -142,7 +170,7 @@ home = hero("hero-home","home-hero.jpg","",
 <section class="leader"><div class="wrap">
   <div class="leader-grid">
     <div class="portrait-card" data-r="scale"><img src="img/portrait-home.webp" alt="Alvaro Ruiz" loading="lazy">
-      <div class="pcap"><div><p class="nm">Alvaro Ruiz</p><p class="rl">Founder, AR2 Energy Advisory | NACD-Certified<br>Board Director</p></div><a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="icons/linkedin-color.svg" alt="" width="24" height="24"></a></div></div>
+      <div class="pcap"><div><p class="nm">Alvaro Ruiz</p><p class="rl">Founder, AR2 Energy Advisory | NACD-Certified Board Director</p></div><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Alvaro Ruiz on LinkedIn"><img src="icons/linkedin-color.svg" alt="" width="24" height="24"></a></div></div>
     <div class="leader-copy">
       <div class="hdr stack g24" data-r><p class="eyebrow">ABOUT ALVARO</p><h2 class="h3">Experience that connects the boardroom to the real world.</h2></div>
       <p class="intro" data-r>Alvaro Ruiz is a board director and C-suite executive with more than 30 years of experience across energy, environmental services, telecom and industrial technology, in public companies, private equity–backed businesses and startups.</p>
@@ -151,11 +179,7 @@ home = hero("hero-home","home-hero.jpg","",
     </div>
   </div>
   <div class="statrow" data-stagger>
-    <div class="stat"><p class="eyebrow">Experience</p><p class="v" data-count>30+ years</p></div>
-    <div class="stat"><p class="eyebrow">Capital Stack</p><p class="v" data-count>$500M</p></div>
-    <div class="stat"><p class="eyebrow">OWNERSHIP TRANSITION</p><p class="v">Chapter 11 to PE ownership</p></div>
-    <div class="stat"><p class="eyebrow">Certified</p><p class="v">NACD Certified</p></div>
-    <div class="stat"><p class="eyebrow">Bilingual</p><p class="v">EN/ES</p></div>
+    {"".join(f'<div class="stat"><p class="eyebrow">{k}</p><p class="v"{" data-count" if v[0].isdigit() else ""}>{v}</p></div>' for k,v in KEY_FACTS)}
   </div>
 </div></section>
 
@@ -163,8 +187,8 @@ home = hero("hero-home","home-hero.jpg","",
   {shead("INDEPENDENT BOARD SERVICE","Bringing clarity and perspective to the boardroom.","Effective governance goes beyond oversight; it demands the ability to question assumptions, assess risks, identify opportunities, and assist leadership in making decisions that foster long-term value, a perspective Alvaro provides with his operational insight, financial discipline, and independent judgment.")}
   <div class="diff-grid">
     <div data-r><div class="acc">{acc}</div>
-      <div class="btn-row g12"><a class="btn btn-sky ring-light t-navy" href="board-service.html">Explore Board Service</a><a class="btn btn-white ring-light t-navy" href="contact.html?type=board">Download Board Bio</a></div></div>
-    <div class="diff-img zoom" data-r="scale"><img src="img/boardroom.jpg" alt="Boardroom" loading="lazy"></div>
+      <div class="btn-row g12"><a class="btn btn-sky ring-light t-navy" href="board-service.html">Explore Board Service</a>{BIO_BTN("btn btn-white ring-light t-navy")}</div></div>
+    <div class="diff-img zoom" data-r="scale"><img src="img/csl-8.jpg" alt="Boardroom" loading="lazy"></div>
   </div>
   <p class="footnote" data-r>Board roles and advisory engagements are kept separate to protect independence and avoid conflicts of interest.</p>
 </div></section>
@@ -173,7 +197,7 @@ home = hero("hero-home","home-hero.jpg","",
   {shead("AR2 ENERGY ADVISORY","Strategic advice for businesses navigating their next move.","At AR2 Energy Advisory, Alvaro helps clients make informed strategic and financial decisions drawing on decades of operating, financial and transaction experience.",'<a class="btn btn-sky ring-light t-navy d-only" href="advisory-services.html">Explore Advisory Services</a>',"w577")}
   <div class="sol-grid" data-stagger>
     {"".join(f'<article class="sol-card card"><a href="advisory-services.html#{a}" class="sol-media"><div class="zoom"><img src="img/{i}" alt="" loading="lazy"></div></a><div><h3>{t}</h3><div class="txt"><p>{p}</p><a class="link" href="advisory-services.html#{a}">Learn More</a></div></div></article>' for i,t,p,a in [
-      ("sol-energy.jpg","Energy &amp; Infrastructure","Making complex projects more financeable, structured and investment-ready.","energy"),
+      ("home-energy.jpg","Energy &amp; Infrastructure","Making complex projects more financeable, structured and investment-ready.","energy"),
       ("sol-crossborder.jpg","Cross-Border Expansion","Connecting Spanish and European businesses with opportunities in the US.","cross-border"),
       ("sol-transactions.jpg","Transactions &amp; Deal Brokering","Creating value through the right strategic connections.","transactions"),
       ("sol-interim.jpg","Interim Executive Leadership","Interim C-suite positions and transition roles.","interim")])}
@@ -182,39 +206,18 @@ home = hero("hero-home","home-hero.jpg","",
 </div></section>
 
 <section class="sec"><div class="wrap stack g40">
-  {shead("EXPERIENCE IN ACTION","A track record shaped by consequential decisions.","Alvaro navigates complex business challenges, focusing on strategy, finance, and impactful decision-making.",'<a class="btn btn-sky ring-light t-navy d-only" href="case-studies.html">View All Case Studies</a>',"w577")}
-  {carousel([
-    cs_card("cs-chapter11.jpg",["Restructuring","Chapter 11","Ownership transition","Stakeholder alignment"],"Guiding a public company through Chapter 11 and into private equity ownership","As proxy CEO and board member, Alvaro guided a Nasdaq-listed specialty refiner through Chapter 11 reorganization and its transition to private equity ownership.",370),
-    cs_card("cs-capital.jpg",["Public-company strategy","Governance","Capital markets"],"Reshaping capital to support the next chapter","Executive experience leading major recapitalization initiatives and navigating complex financing decisions to reposition businesses for their next phase."),
-    cs_card("cs-markets.jpg",["Restructuring","Strategic transformation","Stakeholder alignment"],"Connecting strategic opportunities across markets","Experience in acquisitions and cross-border transactions, bringing commercial, financial and strategic perspectives to opportunities across the Americas and Europe.",250,True),
-    cs_card("cs-public.jpg",["M&amp;A","Governance","Capital markets"],"Preparing for the demands of public markets","Experience supporting the strategic, financial and organizational considerations involved in public-company environments, including capital markets, governance and investor expectations."),
-  ])}
-  <div class="m-only m-cta"><a class="btn btn-sky t-navy" href="case-studies.html">View All Case Studies</a></div>
+  {shead("EXPERIENCE IN ACTION","A track record shaped by consequential decisions.","Alvaro navigates complex business challenges, focusing on strategy, finance, and impactful decision-making.","","w577")}
+  {carousel(xia_cards(["csl-featured.jpg","home-wind.jpg","cs-capital.jpg","home-texas.jpg","csl-5.jpg","cs-markets.jpg"]))}
 </div></section>
 ''' + cta("START A CONVERSATION","Better decisions begin with the right perspective.","Whether you are considering a board appointment, exploring a strategic transaction or navigating your next stage of growth, Alvaro brings the experience and independent judgment to help move the conversation forward.","Get in Touch")
 page("index.html","AR2 Energy Advisory | Alvaro Ruiz — Board Director &amp; Strategic Advisor","Governance, capital and growth, from the boardroom to the deal table. Independent board service and energy advisory from Alvaro Ruiz.","index.html",home)
 
 # ================= ABOUT =================
-JOURNEY_STAGES = [
- ("journey.jpg","01. Engineering &amp; Early Foundations",
-  ["Alvaro began his career as an engineer with Spain's CYS Telecommunications, progressing into business leadership and helping establish the company's infrastructure in Brazil on behalf of Telefónica.",
-   "This early experience established the foundation for his international career, combining technical understanding with commercial and operational responsibilities."]),
- ("sol-crossborder.jpg","02. Building Businesses Across Markets",
-  ["At URSAT Communications &amp; Services, Alvaro contributed to early-stage business strategy and market development for satellite-based telemetry and tele-control networks, with corporate and subsidiary board engagement.",
-   "Alongside his role at Vishay Intertechnology, these years broadened his commercial and international perspective across technology and industrial markets."]),
- ("cs-platform.jpg","03. Environmental Services &amp; US Expansion",
-  ["At Grupo FCC, Alvaro led the operational restructuring of a $30M regional industrial waste management division in Northern Spain, reducing operating expenditure by 20%.",
-   "He then moved to the US, where he scouted and orchestrated the $182M acquisition of Hydrocarbon Recovery Services from Siemens and served on the board of FCC Environmental USA."]),
- ("cs-transform.jpg","04. Public-Company Strategy &amp; Transformation",
-  ["As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, Alvaro helped transition the business toward alternative fuels, tripling revenues.",
-   "He led preferred capital raises and recapitalization initiatives, including a $500 million capital stack with BlackRock and Macquarie."]),
- ("gov-board.jpg","05. Board Leadership &amp; Independent Advisory",
-  ["When Vertex entered Chapter 11, Alvaro served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners.",
-   "Today, as an NACD-certified director and founder of AR2 Energy Advisory, he brings this experience to boards and leadership teams navigating growth and change."]),
+# Professional Journey — short narrative (the full timeline now lives on the Experience page)
+JOURNEY_TEXT = [
+ "Alvaro began his career as an engineer at CYS Telecomm in Spain, rising to Marketing &amp; Sales Manager and helping set up infrastructure in Brazil for Telefónica. He went on to build early-stage satellite telemetry and telecontrol networks at URSAT Communications, and to lead Vishay Intertechnology's business in Spain and Portugal.",
+ "At Grupo FCC he moved from restructuring operations in Northern Spain to leading the integration of a major US acquisition and serving on the board of FCC Environmental USA. As Chief Strategy Officer of Nasdaq-listed Vertex Energy, he helped transform the company toward alternative fuels and later guided it as proxy CEO through Chapter 11 and into private equity ownership.",
 ]
-JOURNEY = "".join(f'''<div class="jslide{" on" if n==0 else ""}" aria-hidden="{"false" if n==0 else "true"}"><div class="jgrid"><div class="jimg zoom"><img src="img/{img}" alt="" loading="lazy"></div>
-    <div class="jtext"><h3 class="h4">{t}</h3><div class="b2">{"".join(f"<p>{x}</p>" for x in ps)}</div></div></div></div>''' for n,(img,t,ps) in enumerate(JOURNEY_STAGES))
-
 about = f'''<section class="ab-hero">
   <div class="ab-portrait"><img src="img/portrait-about.jpg" alt="Alvaro Ruiz" fetchpriority="high"></div>
   <div class="ab-content">
@@ -236,9 +239,9 @@ about = f'''<section class="ab-hero">
 </section>
 <section class="panel journey"><div class="inner">
   {shead("PROFESSIONAL JOURNEY","From engineering foundations to enterprise leadership.","Alvaro's career has taken him across industries, markets and business environments, providing a broad perspective on how organizations operate, evolve and create value.",w="w577",tight=False)}
-  <div class="jslider" data-r>{JOURNEY}
-    <div class="jctrls"><div class="jdots"></div><div class="jarrows"><button class="prev" aria-label="Previous stage"><img src="icons/arrow-right.svg" alt=""></button><button class="next" aria-label="Next stage"><img src="icons/arrow-right.svg" alt=""></button></div></div>
-  </div>
+  <div class="jgrid jstatic"><div class="jimg zoom" data-r="scale"><img src="img/journey.jpg" alt="" loading="lazy"></div>
+    <div class="jtext" data-r><div class="b2">{"".join(f"<p>{x}</p>" for x in JOURNEY_TEXT)}</div>
+      <a class="btn btn-navy ring-light" href="experience.html#career">View the Full Career Timeline</a></div></div>
 </div></section>
 <section class="wrap works">
   <div class="left" data-r><div class="stack g24"><p class="eyebrow">BOARDROOM APPROACH</p><h2 class="h3">How Alvaro Works</h2><p class="lead">Alvaro's approach is shaped by experience across the boardroom, executive leadership and complex business transactions. He brings together strategic thinking, financial understanding and operational experience to assess challenges from multiple perspectives.</p></div>
@@ -252,9 +255,9 @@ about = f'''<section class="ab-hero">
 </section>
 <section class="wrap markets">
   <div class="mgrid"><div class="left" data-r><div class="stack g24"><p class="eyebrow">INTERNATIONAL EXPERIENCE</p><h2 class="h3 tight">A perspective shaped by working across markets.</h2></div>
-    <div class="lead"><p>Born and raised in Bilbao, Spain, Alvaro's professional journey has taken him across Europe, Latin America and the United States. Having worked with organizations across different markets and business environments, he understands the commercial, operational and cultural considerations involved in international growth.</p><p>Fluent in English and Spanish, he brings a cross-border perspective to business strategy, strategic relationships and opportunities connecting the US, Spain and Europe.</p></div></div>
-    <div class="mimg zoom" data-r="scale"><img src="img/markets.jpg" alt="" loading="lazy"></div></div>
-  <div class="mrow" data-r><p class="eyebrow">MARKETS OF EXPERIENCE</p><p>United States   ·   Spain   ·   Portugal   ·   Brazil   ·   Latin America   ·   Europe</p></div>
+    <div class="lead"><p>Born and raised in Bilbao, Spain, Alvaro's professional journey has taken him across Europe, Latin America and the United States. Having worked with organizations across different markets and business environments, he understands the commercial, operational and cultural considerations involved in international growth.</p><p>Fluent in English and Spanish, he brings a cross-border perspective to business strategy, strategic relationships and opportunities connecting the US, Spain, the rest of Europe and Latin America.</p></div></div>
+    <div class="mimg zoom" data-r="scale"><img src="img/about-bilbao.jpg" alt="Guggenheim Museum, Bilbao" loading="lazy"></div></div>
+  <div class="mrow" data-r><p class="eyebrow">MARKETS OF EXPERIENCE</p><p>United States   ·   Spain &amp; Portugal   ·   Mexico   ·   Brazil &amp; Latin America   ·   Europe</p></div>
 </section>
 <section class="panel edu"><div class="inner">
   <div class="edu-head" data-r><p class="eyebrow">EDUCATION &amp; PROFESSIONAL DEVELOPMENT</p><h2 class="h3" style="max-width:621px;margin-top:8px">A foundation of technical knowledge and business leadership.</h2><p class="lead">Alvaro's academic background combines engineering, business management and executive education, complemented by specialized training in corporate governance.</p></div>
@@ -273,34 +276,39 @@ about = f'''<section class="ab-hero">
 page("about.html","About Alvaro Ruiz | AR2 Energy Advisory","Executive, board director and strategic advisor with experience across energy, environmental services and technology.","about.html",about,dark=True)
 
 # ================= BOARD =================
-board = hero("hero-board","boardroom.jpg","INDEPENDENT BOARD SERVICE","Independent judgment. Executive experience. A perspective built for the boardroom.",
+# Boardroom Experience — wording still being confirmed by the client; edit here.
+CURRENT_ROLES = [
+ ("ThermaFuels | 2025–Present","Senior Executive Advisor, Advisory Board","Advises the leadership team on strategy, project development, financing and governance.","https://www.thermafuels.com","www.thermafuels.com"),
+ ("Black2Green Solutions | 2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.","",""),
+]
+BOARD_ROLES = [
+ ("Vertex Energy | 2013–2025","Ex Officio Board Director · Chief Strategy Officer","Contributed to corporate strategy, capital transactions, acquisitions and business transformation. Served as Proxy CEO during the company's Chapter 11 reorganization and transition to private equity ownership.","",""),
+ ("Grupo FCC | 2008–2013","Board Director, FCC Environmental USA","Led the integration of the US business acquired from Siemens (Hydrocarbon Recovery Services), with more than 250 employees across 23 states, and served on the board of FCC Environmental USA.","",""),
+ ("URSAT Communications &amp; Services | 1999–2001","Board Director","Contributed to early-stage business strategy, market development and the growth of satellite-based telemetry and tele-control networks.","",""),
+]
+def bcard(label, title, text, url, url_text):
+    link = f'<a class="link navy blink" href="{url}" target="_blank" rel="noopener">{url_text}</a>' if url else ""
+    return f'<div class="bcard"><p class="eyebrow">{label}</p><div><h3>{title}</h3><p>{text}</p>{link}</div></div>'
+
+board = hero("hero-board","board-hero.jpg","INDEPENDENT BOARD SERVICE","Independent judgment. Executive experience. A perspective built for the boardroom.",
   "Alvaro Ruiz brings senior executive, financial and operational experience to boards navigating growth, capital strategy, public-company readiness and complex business transitions.",
-  '<a class="btn btn-sky" href="contact.html?type=board">Download Board Bio</a><a class="btn btn-white" href="contact.html?type=board">Discuss a Board Opportunity</a>') + f'''
+  BIO_BTN() + '<a class="btn btn-white" href="contact.html?type=board">Discuss a Board Opportunity</a>') + f'''
 <section class="sec"><div class="wrap stack g40">
   {shead("BOARD CONTRIBUTION","Beyond oversight. An experienced voice in consequential decisions.","With experience across executive leadership, finance, transactions and transformation, Alvaro brings a practical perspective to boardroom discussions and long-term business decisions.",w="w588",tight=False)}
-  {carousel([icard(i,t,p) for i,t,p in [
-    ("bc-public.jpg","Public-Company Readiness","Preparing organizations for public markets, stronger governance and investor expectations."),
-    ("bc-scaling.jpg","Scaling &amp; Capital Strategy","Evaluating growth opportunities, capital allocation and financing strategies."),
-    ("bc-finance.jpg","Finance, Audit &amp; Risk Oversight","Bringing financial understanding and operational insight to risk and performance oversight."),
-    ("bc-ma.jpg","M&amp;A &amp; Strategic Transactions","Supporting acquisition strategy, transaction evaluation and long-term value creation."),
-    ("bc-regulatory.jpg","Regulatory &amp; Government Relations","Understanding regulatory environments and stakeholder relationships that influence business strategy.")]])}
+  {carousel([icard(img,t,d) for t,d,img in BOARD_AREAS])}
 </div></section>
 <section class="panel bexp"><div class="inner">
   <div class="stack g16" data-r><p class="eyebrow">BOARDROOM EXPERIENCE</p><h2 class="h3" style="margin-top:8px">Executive experience. Board-level perspective.</h2><p class="b2" style="color:var(--dgrey)">Alvaro's experience spans corporate strategy, board involvement, major transactions and complex business transitions.</p></div>
   <div class="bexp-grid">
-    <div class="brow" data-stagger>
-      <div class="bcard"><p class="eyebrow">Vertex Energy | 2013–2025</p><div><h3>Ex Officio Board Director · Chief Strategy Officer</h3><p>Contributed to corporate strategy, capital transactions, acquisitions and business transformation. Served as Proxy CEO during the company's Chapter 11 reorganization and transition to private equity ownership.</p></div></div>
-      <div class="bcard"><p class="eyebrow">Grupo FCC | 2008</p><div><h3>Board Involvement Following the HRS Acquisition</h3><p>Following his role in the $182 million acquisition of Hydrocarbon Recovery Services, Alvaro was invited to join the board and support governance development and business expansion.</p></div></div>
-    </div>
-    <div class="brow joined" data-r>
-      <div class="bcard"><p class="eyebrow">URSAT Communications &amp; Services</p><div><h3>Corporate &amp; Subsidiary Board Engagement</h3><p>Contributed to early-stage business strategy, market development and the growth of satellite-based telemetry and tele-control networks.</p></div></div>
-      <div class="bcard"><p class="eyebrow" style="opacity:0" aria-hidden="true">&nbsp;</p><div><h3>Board &amp; Committee Appointments</h3><p>Space for approved current and past board appointments, committee memberships and dates.</p></div></div>
-    </div>
+    <p class="bgroup" data-r>Current Advisory Roles</p>
+    <div class="brow" data-stagger>{"".join(bcard(*c) for c in CURRENT_ROLES)}</div>
+    <p class="bgroup" data-r>Board Roles</p>
+    <div class="brow three" data-stagger>{"".join(bcard(*c) for c in BOARD_ROLES)}</div>
   </div>
 </div></section>
 <section class="sec"><div class="wrap">
   {shead("A PRACTICAL APPROACH TO GOVERNANCE","Strong governance starts with independent thinking.","Alvaro's perspective is shaped by experience across public markets, private equity, rapid growth and corporate restructuring.",w="w588",tight=False)}
-  <div class="split"><div class="zoom" data-r="scale"><img src="img/gov-board.jpg" alt="" loading="lazy"></div>
+  <div class="split"><div class="zoom" data-r="scale"><img src="img/board-gov.jpg" alt="Modern boardroom" loading="lazy"></div>
     <div class="plist" data-stagger>
       <div><h3>Independence Over Familiarity</h3><p>Encouraging objective oversight, constructive challenge and accountability.</p></div>
       <div><h3>Strategy Beyond the Moment</h3><p>Balancing long-term business fundamentals with short-term market pressures.</p></div>
@@ -309,14 +317,15 @@ board = hero("hero-board","boardroom.jpg","INDEPENDENT BOARD SERVICE","Independe
 </div></section>
 <section class="wrap bio">
   <div class="left"><div class="stack g16" data-r><p class="eyebrow">PROFESSIONAL PROFILE</p><h2 class="h3" style="margin-top:8px">Experience across strategy, finance and governance.</h2><p class="lead">Alvaro combines senior operating experience with financial strategy, corporate governance and international business leadership.</p></div>
-    <ul class="blist" data-stagger><li>Executive MBA, IE Business School</li><li>Corporate Governance Program, Columbia Business School</li><li>NACD Directorship Certification</li><li>Master's in Marketing &amp; Sales Management, ESIC University</li><li>Bachelor's in Electrical &amp; Electronics Engineering, University of Valladolid</li></ul></div>
-  <div class="zoom" data-r="scale"><img src="img/profile-board.jpg" alt="" loading="lazy"></div>
+    <ul class="blist" data-stagger><li>Executive MBA, IE Business School</li><li>Corporate Governance Program, Columbia Business School</li><li>NACD Directorship Certification</li><li>Master's in Marketing &amp; Sales Management, ESIC University</li><li>Bachelor's in Electrical &amp; Electronics Engineering, University of Valladolid</li><li>Member, Latino Corporate Directors Association</li></ul>
+    <p class="footnote bnote">Board roles and advisory engagements are kept separate to protect independence and avoid conflicts of interest.</p></div>
+  <div class="zoom bportrait" data-r="scale"><img src="img/portrait-home.webp" alt="Alvaro Ruiz" loading="lazy"></div>
 </section>
 <section class="sec"><div class="wrap stack g40">
   <div class="stack g24" data-r><p class="eyebrow">BOARD OPPORTUNITIES</p><h2 class="h3">The right experience makes a difference at the board level.</h2></div>
   <div class="icard-grid" data-stagger>{"".join(icard(i,t,p) for i,t,p in [
     ("wk-chairs.jpg","Board Chairs &amp; Nominating Committees","Seeking independent judgment and strategic perspective."),
-    ("wk-search.jpg","Executive Search Firms","Identifying experienced candidates for board appointments."),
+    ("board-search.jpg","Executive Search Firms","Identifying experienced candidates for board appointments."),
     ("wk-pe.jpg","Private Equity Owners &amp; Investors","Supporting portfolio companies through growth, transactions and transformation."),
     ("wk-growing.jpg","Growing &amp; Public Companies","Strengthening governance, preparing for public markets and navigating strategic change.")])}</div>
 </div></section>
@@ -327,12 +336,12 @@ page("board-service.html","Independent Board Service | AR2 Energy Advisory","Ind
 TABS = [
  ("energy","Energy &amp; Infrastructure","Structuring opportunities. Building bankable projects.","Supporting energy and infrastructure businesses through project development, financing strategy and governance.",
   ["Project structuring and development strategy","Capital and financing strategy","Commercial and investment evaluation","Governance and stakeholder alignment","Strategic partnerships and project opportunities"],"sol-energy.jpg"),
- ("cross-border","Cross-Border Expansion","Connecting markets. Opening doors in the US.","Connecting Spanish and European businesses with opportunities in the US, drawing on decision-maker relationships across the US, Spain and Europe.",
-  ["US market entry and expansion strategy","Commercial positioning and partner identification","Introductions to decision-makers and stakeholders","Operational, cultural and regulatory considerations","Bilingual support across English and Spanish"],"sol-crossborder.jpg"),
+ ("cross-border","Cross-Border Expansion","Connecting markets. Opening doors in the US.","Connecting Spanish and European businesses with opportunities in the US, drawing on decision-maker relationships across the US, Spain, Europe and Latin America.",
+  ["US market entry and expansion strategy","Commercial positioning and partner identification","Introductions to decision-makers and stakeholders","Operational, cultural and regulatory considerations","Bilingual support across English and Spanish"],"adv-tab-crossborder.jpg"),
  ("transactions","Transactions &amp; Deal Brokering","Originating opportunities. Executing transactions.","Creating value through the right strategic connections, from origination and evaluation through to execution.",
-  ["Deal origination and strategic introductions","Acquisition and investment evaluation","Practical deal terms, positioning and risk evaluation","Capital raises, recapitalizations and joint ventures","Integration and governance after closing"],"sol-transactions.jpg"),
+  ["Deal origination and strategic introductions","Acquisition and investment evaluation","Practical deal terms, positioning and risk evaluation","Capital raises, recapitalizations and joint ventures","Integration and governance after closing"],"csl-9.jpg"),
  ("interim","Interim Executive Leadership","Experienced leadership. When it matters most.","Interim C-suite positions and transition roles for businesses navigating change, restructuring or a leadership gap.",
-  ["Interim C-suite and transition roles","Leadership through restructuring and reorganization","Stakeholder, lender and investor communication","Strategy and operations during ownership transitions","Handover to permanent leadership"],"sol-interim.jpg"),
+  ["Interim C-suite and transition roles","Leadership through restructuring and reorganization","Stakeholder, lender and investor communication","Strategy and operations during ownership transitions","Handover to permanent leadership"],"csl-7.jpg"),
 ]
 tabbtns = "".join(f'<button role="tab" class="{"on" if i==0 else ""}" aria-selected="{"true" if i==0 else "false"}">{t[1]}</button>' for i,t in enumerate(TABS))
 tabpanels = "".join(f'''<div class="tpanel" id="{k}" role="tabpanel"{"" if i==0 else " hidden"}><div class="l"><p class="eyebrow">{i+1}. {n}</p><div class="desc"><h3 class="h5">{h}</h3><p class="b2">{p}</p></div><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul></div><div class="zoom"><img src="img/{img}" alt="" loading="lazy"></div></div>''' for i,(k,n,h,p,li,img) in enumerate(TABS))
@@ -347,7 +356,7 @@ adv = hero("hero-adv","adv-hero.jpg","AR2 ENERGY ADVISORY","Strategic perspectiv
     <div><h3 class="b1">Senior Operating Depth</h3><p>Decades of P&amp;L, asset and transformation leadership.</p></div><i></i>
     <div><h3 class="b1">Financial &amp; Capital Rigor</h3><p>Bankable project structuring and capital stack alignment.</p></div><i></i>
     <div><h3 class="b1">Commercial Execution</h3><p>Practical deal terms, positioning and risk evaluation.</p></div><i></i>
-    <div><h3 class="b1">International Network</h3><p>Decision-maker relationships across the US, Spain and Europe.</p></div>
+    <div><h3 class="b1">International Network</h3><p>Decision-maker relationships across the US, Spain, Europe and Latin America.</p></div>
   </div>
 </section>
 <section class="panel practice" id="practice" data-tabs><div class="inner">
@@ -357,36 +366,36 @@ adv = hero("hero-adv","adv-hero.jpg","AR2 ENERGY ADVISORY","Strategic perspectiv
 </div></section>
 <section class="wrap process">
   <div class="stack g16" data-r><p class="eyebrow">A PRACTICAL APPROACH</p><h2 class="h3" style="margin-top:8px">From opportunity to informed action.</h2><p class="b2" style="color:var(--dgrey)">Every engagement begins with understanding the business, the opportunity and the decisions ahead.</p></div>
-  <div class="ptrack" data-r><div class="steps"><div class="pline" aria-hidden="true"><i></i></div>{"".join(f'<button class="step"><span class="h5">{t}</span><span class="sq"></span><p>{p}</p></button>' for t,p in STEPS)}</div><div class="pdots">{"".join(f'<button aria-label="Step {i+1}"></button>' for i in range(len(STEPS)))}</div></div>
+  <div class="ptrack" data-r><div class="steps"><div class="pline" aria-hidden="true"><i></i></div>{"".join(f'<button class="step"><span class="h5">{t}</span><span class="sq"></span><p>{p}</p></button>' for t,p in STEPS)}</div><div class="pctrls"><div class="pdots">{"".join(f'<button aria-label="Step {i+1}"></button>' for i in range(len(STEPS)))}</div><div class="arrows"><button class="prev" aria-label="Previous step"><img src="icons/arrow-right.svg" alt=""></button><button class="next" aria-label="Next step"><img src="icons/arrow-right.svg" alt=""></button></div></div></div>
 </section>
 <section class="sec"><div class="wrap">
   {shead("A CLEAR COMMITMENT TO INDEPENDENCE","Independent judgment. <br>Clearly defined engagements.","Integrity and fiduciary clarity anchor every relationship. Board service and advisory mandates are strictly separated to protect independence.",w="w588",tight=False)}
   <div class="split"><div class="zoom" style="--h:384px" data-r="scale"><img src="img/adv-gov.jpg" alt="" loading="lazy"></div>
     <div class="plist lined" data-stagger>
       <div><h3>Strict Separation of Board &amp; Advisory Roles</h3><p>Board directorships and AR2 Energy Advisory engagements are kept strictly separate to protect fiduciary independence and avoid conflicts of interest.</p></div>
-      <div><h3>Merit-Based Conflict Screening</h3><p>Every potential engagement is assessed independently on its own merits prior to commitment, ensuring objective counsel.</p></div>
+      <div><h3>Conflict Screening Before Every Engagement</h3><p>Every potential engagement is assessed independently on its own merits prior to commitment, ensuring objective counsel.</p></div>
       <div><h3>Defined Scope &amp; Transparent Governance</h3><p>Clear responsibilities, deliverables and governance standards are established upfront and maintained throughout every mandate.</p></div></div></div>
 </div></section>
 <section class="sec"><div class="wrap stack g40">
   <div class="stack g24" data-r><p class="eyebrow">Who We Work With</p><h2 class="h3">Working with businesses at pivotal moments.</h2></div>
   <div class="icard-grid" data-stagger>{"".join(icard(i,t,p) for i,t,p in [
-    ("au-owners.jpg","Business Owners &amp; Founders","Evaluating growth, expansion and strategic opportunities."),
+    ("adv-owners.jpg","Business Owners &amp; Founders","Evaluating growth, expansion and strategic opportunities."),
     ("au-investors.jpg","Investors &amp; Private Equity","Assessing investments, transactions and business transformation."),
     ("au-energy.jpg","Energy &amp; Infrastructure Companies","Structuring projects, capital and strategic partnerships."),
-    ("wk-growing.jpg","Spanish &amp; European Businesses","Establishing and expanding operations in the United States.")])}</div>
+    ("adv-madrid.jpg","Spanish &amp; European Businesses","Establishing and expanding operations in the United States.")])}</div>
 </div></section>
 ''' + cta("START A CONVERSATION","The next opportunity starts with the right perspective.","Whether you are structuring an energy project, planning US market expansion or evaluating a strategic transaction, let's discuss how experience and the right connections can move things forward.","Discuss an Advisory Opportunity","contact.html?type=advisory")
 page("advisory-services.html","Advisory Services | AR2 Energy Advisory","Strategic perspective for energy & infrastructure, cross-border expansion, transactions and interim executive leadership.","advisory-services.html",adv)
 
 # ================= EXPERIENCE =================
 ENT = [
- ("Vertex Energy","2013-2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
-  ["Helped transition the business toward alternative fuels, tripling revenues.","Led preferred capital raises and recapitalization initiatives.","Directed refinery investment evaluations and strategic acquisitions.","Served as Proxy CEO during the Chapter 11 reorganization and transition to private equity ownership"]),
- ("Grupo FCC / FCC Environmental","2005-2013","Regional Area Manager, Northern Spain | SVP, Business Development &amp; Marketing, US","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
-  ["Restructured a $30M regional industrial waste management division across eight profit centers, reducing operating expenditure by 20%.","Scouted and orchestrated the $182M acquisition of Hydrocarbon Recovery Services from Siemens.","Led integration and business development, cultivating a $50M long-term project pipeline.","Served on the board of FCC Environmental USA."]),
- ("Vishay Intertechnology","1999-2005","","",[]),
- ("URSAT Communications &amp; Services","1999-2001","Corporate &amp; Subsidiary Board Engagement","Contributed to early-stage business strategy, market development and the growth of satellite-based telemetry and tele-control networks.",[]),
- ("CYS Telecommunications","1994-1999","Engineer","Began his career as an engineer, progressing into business leadership and helping establish the company's infrastructure in Brazil on behalf of Telefónica.",[]),
+ ("Vertex Energy","2013–2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
+  ["Led the shift from a traditional to a primarily alternative-fuels portfolio, which tripled revenues.","Led preferred equity raises and recapitalizations, including a $140M recapitalization and a $500M capital stack with BlackRock and Macquarie.","Initiated the Bunker Holdings joint venture and directed due diligence and bidding for major refineries.","Served as proxy CEO during the Chapter 11 reorganization and transition to private equity ownership."]),
+ ("Grupo FCC / FCC Environmental","2005–2013","SVP, Business Development &amp; Marketing, US | Regional Area Manager, Northern Spain","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
+  ["Returned a $30M, 150-person industrial waste division in Northern Spain to profitability.","Led the integration of Hydrocarbon Recovery Services, acquired from Siemens, with more than 250 employees across 23 states.","Built a $50M project pipeline, alliances and joint ventures in the US.","Served on the board of FCC Environmental USA."]),
+ ("Vishay Intertechnology","2001–2005","Country Manager, Spain &amp; Portugal","Led the business in Spain and Portugal for the NYSE-listed electronic components manufacturer, delivering sustained 15% annual growth.",[]),
+ ("URSAT Communications &amp; Services","1999–2001","Director, Marketing, Sales &amp; Business Development | Board Director","Helped shape the early-stage go-to-market strategy of this startup developer of satellite-based telemetry and telecontrol networks.",[]),
+ ("CYS Telecomm","1994–1999","Engineer to Marketing &amp; Sales Manager","Progressed from engineer to Marketing &amp; Sales Manager, including setting up infrastructure in Brazil for Telefónica.",[]),
 ]
 def entry(c,y,r,d,b):
     top = f'<div class="hd"><h3 class="h4">{c}</h3><span class="chip">{y}</span></div>' + (f'<p class="role">{r}</p>' if r else "")
@@ -395,14 +404,10 @@ exp = hero("hero-exp","exp-hero.jpg","PROFESSIONAL EXPERIENCE","Experience acros
   "From building businesses and leading international operations to executing major transactions and navigating corporate restructuring, Alvaro Ruiz brings a career shaped by consequential business decisions.",
   '<a class="btn btn-sky" href="#career">Explore Career</a><a class="btn btn-white" href="contact.html?type=board">Discuss a Board Opportunity</a>',ovw="70.4%") + f'''
 <section class="wrap xstats"><div class="row" data-stagger>
-  <div><p class="eyebrow">Experience</p><p class="h5" data-count>30+ years</p></div>
-  <div><p class="eyebrow">Capital Stack</p><p class="h5" data-count>$500M</p></div>
-  <div><p class="eyebrow">OWNERSHIP TRANSITION</p><p class="h5">Chapter 11 to PE ownership</p></div>
-  <div><p class="eyebrow">Certified</p><p class="h5">NACD Certified</p></div>
-  <div><p class="eyebrow">Bilingual</p><p class="h5">EN/ES</p></div></div></section>
+  {"".join(f'<div><p class="eyebrow">{k}</p><p class="h5"{" data-count" if v[0].isdigit() else ""}>{v}</p></div>' for k,v in KEY_FACTS)}</div></section>
 <section class="wrap xintro">
   <div class="stack g16" data-r><p class="eyebrow">A CAREER BUILT THROUGH EXPERIENCE</p><h2 class="h3" style="margin-top:8px">From business growth to corporate transformation.</h2><p class="b2" style="color:var(--dgrey)">Alvaro's career spans more than three decades across energy, environmental services, technology and telecommunications.</p></div>
-  <div class="right" data-r><div class="b3"><p>He has worked across the full business lifecycle, from early-stage ventures and international expansion to public-company leadership, acquisitions, recapitalizations and restructuring.</p><p style="margin-top:24px">His experience combines strategic direction with hands-on execution, bringing together financial, operational and commercial perspectives.</p></div><a class="btn btn-sky ring-light t-navy" href="case-studies.html">View Case Studies</a></div>
+  <div class="right" data-r><div class="b3"><p>He has worked across the full business lifecycle, from early-stage ventures and international expansion to public-company leadership, acquisitions, recapitalizations and restructuring.</p><p style="margin-top:24px">His experience combines strategic direction with hands-on execution, bringing together financial, operational and commercial perspectives.</p></div></div>
 </section>
 <section class="career" id="career">
   <div class="left"><div class="stack g24" data-r><p class="eyebrow">LEADERSHIP JOURNEY</p><h2 class="h3">Building, scaling and transforming businesses.</h2></div>
@@ -411,98 +416,57 @@ exp = hero("hero-exp","exp-hero.jpg","PROFESSIONAL EXPERIENCE","Experience acros
 </section>
 <section class="sec"><div class="wrap stack g40">
   <div class="stack g24" data-r><p class="eyebrow">EXPERIENCE IN ACTION</p><h2 class="h3">Business challenges. Strategic decisions. Measurable outcomes.</h2></div>
-  {carousel([
-    cs_card("cs-chapter11.jpg",["Restructuring","Chapter 11","Ownership transition","Stakeholder alignment"],"Guiding a public company through Chapter 11 and into private equity ownership","As proxy CEO and board member, Alvaro guided a Nasdaq-listed specialty refiner through a Chapter 11 reorganization and its transition to private equity ownership. He was the only legacy executive retained by the new owners.",370),
-    cs_card("cs-transform.jpg",["Corporate strategy","Portfolio transformation","Alternative fuels"],"Tripling revenue through strategic transformation","At Vertex Energy, helped lead the transition from a traditional refining business toward a portfolio focused primarily on alternative fuels, contributing to a threefold increase in revenue.",268,True),
-    cs_card("cs-profit.jpg",["Operational restructuring","P&amp;L management","Integration"],"Returning an underperforming business to profitability","At Grupo FCC, restructured a $30M regional industrial waste management division across eight profit centers, reducing operating expenditure by 20% and improving business performance.",250,True),
-    cs_card("cs-platform.jpg",["Market expansion","Business development","Strategic partnerships"],"Building a diversified environmental services platform","Following the HRS acquisition, led integration and business development efforts that established a stronger US market presence, developed new service lines and cultivated a $50M long-term project pipeline.",260,True),
-    cs_card("cs-recap.jpg",["Capital strategy","Recapitalization","Financial restructuring"],"Strengthening financial position through recapitalization","At Vertex Energy, facilitated preferred equity raises and capital restructuring initiatives to improve liquidity, address legacy debt and support the company's strategic direction."),
-  ])}
-  <div class="m-only m-cta"><a class="btn btn-sky t-navy" href="case-studies.html">View All Case Studies</a></div>
+  {carousel(xia_cards(["cs-chapter11.jpg","ex-refinery.jpg","ex-tanks.jpg","ex-tanker.jpg","cs-transform.jpg","ex-tower.jpg"]))}
 </div></section>
-<section class="wrap tx">
-  <div class="stack g12" data-r><p class="eyebrow">SELECTED TRANSACTIONS</p><h2 class="h3" style="margin-top:12px">Experience across acquisitions, capital and strategic partnerships.</h2><p class="lead">Alvaro's transaction experience spans M&amp;A, capital raises, recapitalizations, joint ventures and strategic asset investments.</p></div>
-  <div class="tx-list" data-stagger>{"".join(f'<div class="tx-row"><div><p class="h4"{" data-count" if m[0]=="$" else ""}>{m}</p><p>{l}</p></div><p>{t}</p></div>' for m,l,t in [
-    ("$182M","Hydrocarbon Recovery Services Acquisition","Scouted and orchestrated Grupo FCC's acquisition of HRS from Siemens, followed by integration and governance development for the US business."),
-    ("$60M","Distressed Refinery Investments","Leveraged banking relationships to secure an all-cash capital investment across three distressed refineries in Louisiana, Nevada and Ohio."),
-    ("$500M","Capital Structure","Collaborated with BlackRock and Macquarie on a capital structure that included the acquisition of the Alabama Shell plant."),
-    ("Bunker Holdings","Fuel Production Expansion","Initiated a joint venture that expanded IMO 2020-compliant fuel production from 5,000 to 25,000 barrels per day across three sites, supplying 27 ports.")])}</div>
-</section>
 ''' + cta("START A CONVERSATION","Experience matters most when the decisions are complex.","Whether you are navigating a transaction, evaluating a strategic opportunity or seeking experienced leadership through change, Alvaro brings a practical perspective shaped by decades of business experience.","Discuss a Board Opportunity","contact.html?type=board")
 page("experience.html","Professional Experience | AR2 Energy Advisory","Three decades across energy, environmental services, technology and telecommunications — transactions, transformation and restructuring.","experience.html",exp)
 
-# ================= CASE STUDIES =================
-CARDS = [("csl-1.jpg","May 09, 2026","Reshaping capital to support the next chapter","recapitalization"),
- ("csl-2.jpg","May 09, 2026","Guiding a public company through Chapter 11 and into private equity ownership","corporate"),
- ("csl-3.jpg","May 09, 2026","Connecting strategic opportunities across markets","other"),
- ("csl-4.jpg","June 15, 2026","Preparing for the demands of public markets","corporate"),
- ("csl-5.jpg","July 02, 2026","Reshaping capital to support the next chapter","recapitalization"),
- ("csl-6.jpg","August 10, 2026","Guiding a public company through Chapter 11 and into private equity ownership","alt-fuels"),
- ("csl-7.jpg","September 21, 2026","Connecting strategic opportunities across markets","other"),
- ("csl-8.jpg","October 05, 2026","Preparing for the demands of public markets","corporate"),
- ("csl-9.jpg","November 12, 2026","Reshaping capital to support the next chapter","alt-fuels")]
-CTA_CS = cta("BOARD APPOINTMENTS &amp; OPPORTUNITIES","Experience matters most when the decisions are complex.","Whether you are navigating a transaction, evaluating a strategic opportunity or seeking experienced leadership through change, Alvaro brings a practical perspective shaped by decades of business experience.","Discuss a Board Opportunity","contact.html?type=board")
-csl = f'''<section class="wrap csl-top">
-  <div data-r><h1 class="h1">Case Studies</h1><p class="lead">A selection of business initiatives that reflect Alvaro's experience in <br>growth, transformation and operational leadership.</p></div>
-  <a class="feat card" href="case-study.html" data-r="scale"><div class="zoom"><img src="img/csl-featured.jpg" alt="" fetchpriority="high"></div>
-    <div class="c" style="text-align:left"><div class="stack g24"><p class="tl12">Restructuring | Chapter 11 | Ownership transition | Stakeholder alignment</p><h2 class="h4">Guiding a public company through Chapter 11 and into private equity ownership</h2><p class="b2">As proxy CEO and board member, Alvaro guided a Nasdaq-listed specialty refiner through a Chapter 11 reorganization and its transition to private equity ownership. He was the only legacy executive retained by the new owners.</p></div>
-    <span class="btn btn-sky ring-light" style="align-self:flex-start">Learn More</span></div></a>
-</section>
-<section class="wrap" style="padding:0 0 96px">
-  <div class="filters" data-r><button class="on" data-f="all">all</button><button data-f="corporate">Corporate strategy</button><button data-f="alt-fuels">Alternative Fuels</button><button data-f="recapitalization">Recapitalization</button><button data-f="other">other</button></div>
-  <div class="cgrid" data-stagger>{"".join(ccard(*c) for c in CARDS)}</div>
-  <div class="pager" data-r><span class="off">Prev</span><a class="cur" href="#">1</a><a href="#">2</a><span>...</span><a href="#">11</a><a class="nx" href="#">Next</a></div>
-</section>
-''' + CTA_CS
-page("case-studies.html","Case Studies | AR2 Energy Advisory","Business initiatives reflecting Alvaro Ruiz's experience in growth, transformation and operational leadership.","",csl,dark=True)
-
-csi = hero("hero-csi","csi-hero.jpg","Restructuring • Chapter 11 • Ownership transition • Stakeholder alignment","Guiding a public company through Chapter 11 and into private equity ownership",
-  "As proxy CEO and board member, Alvaro guided a Nasdaq-listed specialty refiner through a Chapter 11 reorganization and its transition to private equity ownership. He was the only legacy executive retained by the new owners.") + f'''
-<section class="wrap article">
-  <div class="art-grid">
-    <aside class="toc"><p class="eyebrow">In this article</p><nav><a class="on" href="#situation">The situation</a><a href="#role">Alvaro’s role</a><a href="#did">What he did</a><a href="#outcome">The outcome</a></nav></aside>
-    <div class="art">
-      <section id="situation" data-r><h2>The situation</h2><p>Vertex Energy, a Nasdaq-listed specialty refiner and marketer of conventional and alternative fuels, had grown rapidly through acquisitions and a $500 million capital stack with BlackRock and Macquarie. When market conditions turned, the company faced a liquidity crisis and entered Chapter 11 reorganization in 2024.</p></section>
-      <section id="role" data-r><h2>Alvaro’s role</h2><p>As Chief Strategy Officer, ex officio board member and acting proxy CEO, Alvaro worked with the board, lenders and investors to keep the business operating and stakeholders aligned through the process.</p></section>
-      <div class="zoom" data-r="scale"><img src="img/csi-article.jpg" alt="" loading="lazy"></div>
-      <section id="did" data-r><h2>What he did</h2><div class="bul"><p>• Helped resolve $1.2 billion in legacy liabilities to restore a viable balance sheet.</p><p>• Kept communication steady with lenders, investors and employees while markets reacted.</p><p>• Guided the transition from a public company to a private equity–owned entity.</p></div></section>
-      <section id="outcome" data-r><h2>The outcome</h2><p>The company completed its reorganization and transition to private ownership. Alvaro was the only member of the legacy executive team retained by the new owners to lead the next stage of strategy and operations.</p></section>
-    </div>
-  </div>
-  <div class="art-end"></div>
-</section>
-<section class="wrap related">
-  <h2 class="h3" data-r>Related Articles</h2>
-  <div class="cgrid" data-stagger>{ccard("csl-1.jpg","May 09, 2026","Reshaping capital to support the next chapter")}{ccard("csl-4.jpg","June 15, 2026","Preparing for the demands of public markets")}{ccard("csl-3.jpg","May 09, 2026","Connecting strategic opportunities across markets")}</div>
-</section>
-''' + CTA_CS
-page("case-study.html","Guiding a public company through Chapter 11 | AR2 Energy Advisory","How Alvaro Ruiz guided a Nasdaq-listed specialty refiner through Chapter 11 and into private equity ownership.","",csi)
-
 # ================= CONTACT =================
-OPTS = [("board","A board appointment"),("advisory","An advisory engagement"),("energy","Energy &amp; infrastructure projects"),("cross-border","Cross-border expansion"),("transactions","A transaction or deal opportunity"),("interim","Interim executive leadership"),("other","Something else")]
+OPTS = [("board","Board opportunity"),("advisory","Advisory engagement"),("interim","Interim executive leadership"),("cross-border","Cross-border expansion (US, Spain, Europe, Latin America)"),("transactions","Transactions &amp; deal brokering"),("speaking","Speaking or media"),("other","Other")]
 contact = f'''<section class="wrap contact">
   <div class="left">
-    <div class="stack g16" data-r><p class="eyebrow">SEND AN ENQUIRY</p><h1 class="h3" style="margin-top:8px">Let's start a meaningful conversation.</h1><p class="b2">Whether you're exploring a board appointment, considering a strategic opportunity or navigating a complex business decision, we welcome the opportunity to connect.</p></div>
+    <div class="stack g16" data-r><p class="eyebrow">SEND AN INQUIRY</p><h1 class="h3" style="margin-top:8px">Let's start a meaningful conversation.</h1><p class="b2">Whether you're exploring a board appointment, considering a strategic opportunity or navigating a complex business decision, we welcome the opportunity to connect.</p></div>
     <div class="direct" data-r><p class="eyebrow">Prefer a direct conversation?</p><ul data-stagger>
-      <li><a href="mailto:contact@ar2energyadvisory.com"><span class="ib"><img src="icons/mail-white.svg" alt=""></span>contact@ar2energyadvisory.com</a></li>
-      <li><a href="tel:+18326718079"><span class="ib"><img src="icons/call-white.svg" alt=""></span>+1 832 671 8079</a></li>
-      <li><a href="https://maps.google.com/?q=Houston,TX" target="_blank" rel="noopener"><span class="ib"><img src="icons/location-white.svg" alt=""></span>Houston, TX, USA</a></li>
-      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span class="ib"><img src="icons/linkedin-white.svg" alt=""></span>LinkedIn</a></li></ul></div>
+      <li><a href="mailto:{EMAIL}"><span class="ib"><img src="icons/mail-white.svg" alt=""></span>{EMAIL}</a></li>
+      <li><a href="tel:{TEL}"><span class="ib"><img src="icons/call-white.svg" alt=""></span>{PHONE}</a></li>
+      <li><a href="https://maps.google.com/?q=The+Woodlands,+TX" target="_blank" rel="noopener"><span class="ib"><img src="icons/location-white.svg" alt=""></span>{LOCATION}</a></li>
+      <li><a href="{LINKEDIN}" target="_blank" rel="noopener"><span class="ib"><img src="icons/linkedin-white.svg" alt=""></span>LinkedIn</a></li></ul></div>
   </div>
-  <form class="form" id="enquiry" novalidate data-r>
-    <div class="intro-t"><p class="b1">Tell us a little about what brings you here.</p><p>Share a few details about your enquiry, and we will be in touch.</p></div>
+  <form class="form" id="enquiry" novalidate data-r data-to="{EMAIL}">
+    <div class="intro-t"><p class="b1">Tell us a little about what brings you here.</p><p>Share a few details about your inquiry, and we will be in touch.</p></div>
     <div class="fields">
       <div class="frow"><div class="field"><label for="f-name">Full Name*</label><input id="f-name" name="name" placeholder="Your name here" autocomplete="name" required><span class="em">Please enter your name</span></div>
-        <div class="field"><label for="f-org">Organization*</label><input id="f-org" name="org" placeholder="Enter company name" autocomplete="organization" required><span class="em">Please enter your organization</span></div></div>
-      <div class="frow"><div class="field"><label for="f-phone">Phone number*</label><input id="f-phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" required><span class="em">Please enter a phone number</span></div>
+        <div class="field"><label for="f-org">Organization <span>(optional)</span></label><input id="f-org" name="org" placeholder="Enter company name" autocomplete="organization"></div></div>
+      <div class="frow"><div class="field"><label for="f-phone">Phone number <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel"></div>
         <div class="field"><label for="f-email">Email*</label><input id="f-email" name="email" type="email" placeholder="Enter email address" autocomplete="email" required><span class="em">Please enter a valid email</span></div></div>
-      <div class="field"><label for="f-type">I’m enquiring about*</label><select id="f-type" name="type" required><option value="">Select an option</option>{"".join(f'<option value="{v}">{t}</option>' for v,t in OPTS)}</select><img class="dd" src="icons/dropdown.svg" alt=""><span class="em">Please select an option</span></div>
+      <div class="field"><label for="f-type">I’m inquiring about*</label><select id="f-type" name="type" required><option value="">Select an option</option>{"".join(f'<option value="{v}">{t}</option>' for v,t in OPTS)}</select><img class="dd" src="icons/dropdown.svg" alt=""><span class="em">Please select an option</span></div>
       <div class="field"><label for="f-msg">Message <span>(optional)</span></label><textarea id="f-msg" name="message" placeholder="Any additional information you’d like us to know..."></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
     </div>
-    <button class="btn btn-navy" type="submit">Submit</button>
-    <div class="form-ok" role="status"><p class="b1">Thank you — your enquiry is ready to send.</p><p class="b3" style="color:var(--dgrey)">Your email app should open with the details filled in. If it didn't, write to <a class="link navy" href="mailto:contact@ar2energyadvisory.com">contact@ar2energyadvisory.com</a>.</p></div>
+    <p class="form-err" role="alert" hidden>Sorry, your message could not be sent. Please try again or email <a class="link navy" href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+    <button class="btn btn-navy" type="submit"><span class="lbl">Submit</span></button>
+    <p class="form-note">By submitting, you agree to our <a class="link navy" href="privacy.html">Privacy Policy</a>.</p>
+    <div class="form-ok" role="status" tabindex="-1"><p class="b1">Thank you, your inquiry has been sent.</p><p class="b3" style="color:var(--dgrey)">We will be in touch shortly. If your matter is urgent, call <a class="link navy" href="tel:{TEL}">{PHONE}</a>.</p></div>
   </form>
 </section>
 ''' + cta("","Good decisions begin with the right perspective.","Whether it's a board opportunity or a complex strategic challenge, start the conversation with Alvaro.",short=True)
 page("contact.html","Contact | AR2 Energy Advisory","Start a conversation with Alvaro Ruiz about a board appointment, strategic opportunity or complex business decision.","",contact,dark=True)
+
+# ================= PRIVACY POLICY (draft — client to confirm final text) =================
+PRIV = [
+ ("Who we are", f"This website is operated by AR2 Energy Advisory, based in {LOCATION}. You can contact us at <a class=\"link navy\" href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+ ("What we collect", "When you send an inquiry through our contact form, we collect the information you provide: your name and email address, and optionally your organization, phone number, the topic of your inquiry and your message. We do not ask for sensitive personal information."),
+ ("How we use it", "We use this information only to respond to your inquiry and to continue any conversation you start with us. We do not sell, rent or share your personal information for marketing purposes."),
+ ("Service providers", "Form submissions are delivered to our inbox by a third-party form-processing service, and the website is hosted by Vercel. Fonts are loaded from Google Fonts and Fontshare. These providers process data only as needed to provide their services."),
+ ("Cookies", "This website does not use advertising or tracking cookies. Your browser may store basic technical information needed to display the site."),
+ ("How long we keep it", "We keep inquiry emails for as long as needed to respond and maintain our business records, and delete them when they are no longer needed."),
+ ("Your rights", f"You can ask us to access, correct or delete the personal information you have sent us by emailing <a class=\"link navy\" href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
+ ("Changes to this policy", "We may update this policy from time to time. The date below shows when it was last revised."),
+]
+privacy = f'''<section class="wrap legal">
+  <div class="stack g16" data-r><p class="eyebrow">LEGAL</p><h1 class="h3" style="margin-top:8px">Privacy Policy</h1><p class="b2" style="color:var(--dgrey)">How AR2 Energy Advisory handles the personal information you share with us.</p></div>
+  <div class="legal-body" data-r>{"".join(f"<h2>{h}</h2><p>{t}</p>" for h,t in PRIV)}<p class="updated">Last updated: December 2026</p></div>
+</section>
+'''
+page("privacy.html","Privacy Policy | AR2 Energy Advisory","Privacy Policy for the AR2 Energy Advisory website.","",privacy,dark=True)
 print("built")
