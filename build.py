@@ -9,7 +9,7 @@ PHONE = "+1 (832) 671-8079"
 TEL = "+18326718079"
 LOCATION = "The Woodlands (Houston), TX"
 LINKEDIN = "https://www.linkedin.com/in/alvaro-ruiz-348431"
-BOARD_BIO = "downloads/Alvaro_Ruiz_Board_Bio_2027.docx"
+BOARD_BIO = "downloads/Alvaro_Ruiz_Board_Bio.pdf"
 SHERPA_URL = "https://www.sherpa.social/"
 BIO_BTN = lambda cls="btn btn-sky": f'<a class="{cls}" href="{BOARD_BIO}" download>Download Board Bio</a>'
 
@@ -153,7 +153,7 @@ BOARD_AREAS = [
  ("Scaling &amp; Capital Strategy","Evaluating growth opportunities, capital allocation and financing strategies.","bc-scaling.jpg"),
  ("Finance, Audit &amp; Risk Oversight","Bringing financial understanding and operational insight to risk and performance oversight.","bc-finance.jpg"),
  ("M&amp;A &amp; Strategic Transactions","Supporting acquisition strategy, transaction evaluation and long-term value creation.","bc-ma.jpg"),
- ("Regulatory &amp; Government Relations","Understanding regulatory environments and stakeholder relationships that influence business strategy.","bc-regulatory.jpg"),
+ ("Regulatory &amp; Stakeholder Relations","Understanding regulatory environments and stakeholder relationships that influence business strategy.","bc-regulatory.jpg"),
  ("Energy &amp; The Energy Transition","Three decades across refining, fuels and environmental services, from conventional operations to alternative fuels.","bc-energy.jpg"),
  ("Cross-Border Expansion","Connecting businesses across the US, Spain, the rest of Europe and Latin America.","bc-crossborder.jpg"),
  ("Restructuring &amp; Ownership Transitions","Guiding companies through recapitalization, Chapter 11 reorganization and the move to private equity ownership.","csl-4.jpg"),
@@ -170,11 +170,11 @@ home = hero("hero-home","home-hero.jpg","",
 <section class="leader"><div class="wrap">
   <div class="leader-grid">
     <div class="portrait-card" data-r="scale"><img src="img/portrait-home.webp" alt="Alvaro Ruiz" loading="lazy">
-      <div class="pcap"><div><p class="nm">Alvaro Ruiz</p><p class="rl">Founder, AR2 Energy Advisory | NACD-Certified Board Director</p></div><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Alvaro Ruiz on LinkedIn"><img src="icons/linkedin-color.svg" alt="" width="24" height="24"></a></div></div>
+      <div class="pcap"><div><p class="nm">Alvaro Ruiz</p><p class="rl">Founder &amp; Managing Director, AR2 Energy Advisory</p></div><a href="{LINKEDIN}" target="_blank" rel="noopener" aria-label="Alvaro Ruiz on LinkedIn"><img src="icons/linkedin-color.svg" alt="" width="24" height="24"></a></div></div>
     <div class="leader-copy">
       <div class="hdr stack g24" data-r><p class="eyebrow">ABOUT ALVARO</p><h2 class="h3">Experience that connects the boardroom to the real world.</h2></div>
       <p class="intro" data-r>Alvaro Ruiz is a board director and C-suite executive with more than 30 years of experience across energy, environmental services, telecom and industrial technology, in public companies, private equity–backed businesses and startups.</p>
-      <div class="body" data-r><p>As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, he helped lead the company's transformation, multiple recapitalizations and a $500 million capital stack with BlackRock and Macquarie. When Vertex entered Chapter 11, he served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners. Earlier, at Grupo FCC, he helped integrate the $182 million acquisition of Hydrocarbon Recovery Services from Siemens and served on the board of FCC Environmental USA.</p><p>Alvaro holds the NACD Directorship Certification, is a graduate of Columbia Business School's Corporate Governance Program and is a member of the Latino Corporate Directors Association. Born in Bilbao, Spain and based in The Woodlands, Texas, he is fully bilingual in English and Spanish.</p></div>
+      <div class="body" data-r><p>As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, he helped lead the company’s transformation and multiple recapitalizations. When Vertex entered Chapter 11, he served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners. Earlier, at Grupo FCC, he led the integration of Hydrocarbon Recovery Services, acquired from Siemens, and served on the board of FCC Environmental USA.</p><p>Alvaro holds the NACD Directorship Certification, is a graduate of Columbia Business School's Corporate Governance Program and is a member of the Latino Corporate Directors Association. Born in Bilbao, Spain and based in The Woodlands, Texas, he is fully bilingual in English and Spanish.</p></div>
       <div data-r><a class="btn btn-sky" href="experience.html">Discover Alvaro's Experience</a></div>
     </div>
   </div>
@@ -283,7 +283,7 @@ CURRENT_ROLES = [
 ]
 BOARD_ROLES = [
  ("Vertex Energy | 2013–2025","Ex Officio Board Director · Chief Strategy Officer","Contributed to corporate strategy, capital transactions, acquisitions and business transformation. Served as Proxy CEO during the company's Chapter 11 reorganization and transition to private equity ownership.","",""),
- ("Grupo FCC | 2008–2013","Board Director, FCC Environmental USA","Led the integration of the US business acquired from Siemens (Hydrocarbon Recovery Services), with more than 250 employees across 23 states, and served on the board of FCC Environmental USA.","",""),
+ ("Grupo FCC | 2008–2013","Board Director, FCC Environmental USA","Led the integration of the US business acquired from Siemens (Hydrocarbon Recovery Services), with more than 250 employees across 23 states.","",""),
  ("URSAT Communications &amp; Services | 1999–2001","Board Director","Contributed to early-stage business strategy, market development and the growth of satellite-based telemetry and tele-control networks.","",""),
 ]
 def bcard(label, title, text, url, url_text):
@@ -390,9 +390,9 @@ page("advisory-services.html","Advisory Services | AR2 Energy Advisory","Strateg
 # ================= EXPERIENCE =================
 ENT = [
  ("Vertex Energy","2013–2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
-  ["Led the shift from a traditional to a primarily alternative-fuels portfolio, which tripled revenues.","Led preferred equity raises and recapitalizations, including a $140M recapitalization and a $500M capital stack with BlackRock and Macquarie.","Initiated the Bunker Holdings joint venture and directed due diligence and bidding for major refineries.","Served as proxy CEO during the Chapter 11 reorganization and transition to private equity ownership."]),
+  ["Led the shift from a traditional to a primarily alternative-fuels portfolio, which tripled revenues.","Led preferred equity raises and recapitalizations that strengthened liquidity and supported the company’s long-term strategy.","Initiated a marine fuels joint venture and directed due diligence and bidding for refinery acquisitions.","Served as proxy CEO during the Chapter 11 reorganization and transition to private equity ownership."]),
  ("Grupo FCC / FCC Environmental","2005–2013","SVP, Business Development &amp; Marketing, US | Regional Area Manager, Northern Spain","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
-  ["Returned a $30M, 150-person industrial waste division in Northern Spain to profitability.","Led the integration of Hydrocarbon Recovery Services, acquired from Siemens, with more than 250 employees across 23 states.","Built a $50M project pipeline, alliances and joint ventures in the US.","Served on the board of FCC Environmental USA."]),
+  ["Returned a 150-person industrial waste division in Northern Spain to profitability.","Led the integration of Hydrocarbon Recovery Services, acquired from Siemens, with more than 250 employees across 23 states.","Built a US project pipeline, alliances and joint ventures.","Served on the board of FCC Environmental USA."]),
  ("Vishay Intertechnology","2001–2005","Country Manager, Spain &amp; Portugal","Led the business in Spain and Portugal for the NYSE-listed electronic components manufacturer, delivering sustained 15% annual growth.",[]),
  ("URSAT Communications &amp; Services","1999–2001","Director, Marketing, Sales &amp; Business Development | Board Director","Helped shape the early-stage go-to-market strategy of this startup developer of satellite-based telemetry and telecontrol networks.",[]),
  ("CYS Telecomm","1994–1999","Engineer to Marketing &amp; Sales Manager","Progressed from engineer to Marketing &amp; Sales Manager, including setting up infrastructure in Brazil for Telefónica.",[]),
