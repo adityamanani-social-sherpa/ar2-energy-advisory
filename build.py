@@ -389,10 +389,11 @@ page("advisory-services.html","Advisory Services | AR2 Energy Advisory","Strateg
 
 # ================= EXPERIENCE =================
 ENT = [
+ ("Black2Green Solutions","2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.",[]),
  ("Vertex Energy","2013–2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
-  ["Led the shift from a traditional to a primarily alternative-fuels portfolio, which tripled revenues.","Led preferred equity raises and recapitalizations that strengthened liquidity and supported the company’s long-term strategy.","Initiated a marine fuels joint venture and directed due diligence and bidding for refinery acquisitions.","Served as proxy CEO during the Chapter 11 reorganization and transition to private equity ownership."]),
+  ["Led preferred equity raises and recapitalizations that strengthened liquidity and supported the company’s long-term strategy.","Initiated a marine fuels joint venture and directed due diligence and bidding for refinery acquisitions."]),
  ("Grupo FCC / FCC Environmental","2005–2013","SVP, Business Development &amp; Marketing, US | Regional Area Manager, Northern Spain","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
-  ["Returned a 150-person industrial waste division in Northern Spain to profitability.","Led the integration of Hydrocarbon Recovery Services, acquired from Siemens, with more than 250 employees across 23 states.","Built a US project pipeline, alliances and joint ventures.","Served on the board of FCC Environmental USA."]),
+  ["Returned a 150-person industrial waste division in Northern Spain to profitability.","Built a US project pipeline, alliances and joint ventures."]),
  ("Vishay Intertechnology","2001–2005","Country Manager, Spain &amp; Portugal","Led the business in Spain and Portugal for the NYSE-listed electronic components manufacturer, delivering sustained 15% annual growth.",[]),
  ("URSAT Communications &amp; Services","1999–2001","Director, Marketing, Sales &amp; Business Development | Board Director","Helped shape the early-stage go-to-market strategy of this startup developer of satellite-based telemetry and telecontrol networks.",[]),
  ("CYS Telecomm","1994–1999","Engineer to Marketing &amp; Sales Manager","Progressed from engineer to Marketing &amp; Sales Manager, including setting up infrastructure in Brazil for Telefónica.",[]),
