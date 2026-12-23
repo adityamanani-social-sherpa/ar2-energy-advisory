@@ -433,7 +433,7 @@ contact = f'''<section class="wrap contact">
       <li><a href="https://maps.google.com/?q=The+Woodlands,+TX" target="_blank" rel="noopener"><span class="ib"><img src="icons/location-white.svg" alt=""></span>{LOCATION}</a></li>
       <li><a href="{LINKEDIN}" target="_blank" rel="noopener"><span class="ib"><img src="icons/linkedin-white.svg" alt=""></span>LinkedIn</a></li></ul></div>
   </div>
-  <form class="form" id="enquiry" novalidate data-r data-to="{EMAIL}">
+  <form class="form" id="enquiry" action="/api/contact" method="post" novalidate data-r>
     <div class="intro-t"><p class="b1">Tell us a little about what brings you here.</p><p>Share a few details about your inquiry, and we will be in touch.</p></div>
     <div class="fields">
       <div class="frow"><div class="field"><label for="f-name">Full Name*</label><input id="f-name" name="name" placeholder="Your name here" autocomplete="name" required><span class="em">Please enter your name</span></div>
@@ -458,7 +458,7 @@ PRIV = [
  ("Who we are", f"This website is operated by AR2 Energy Advisory, based in {LOCATION}. You can contact us at <a class=\"link navy\" href=\"mailto:{EMAIL}\">{EMAIL}</a>."),
  ("What we collect", "When you send an inquiry through our contact form, we collect the information you provide: your name and email address, and optionally your organization, phone number, the topic of your inquiry and your message. We do not ask for sensitive personal information."),
  ("How we use it", "We use this information only to respond to your inquiry and to continue any conversation you start with us. We do not sell, rent or share your personal information for marketing purposes."),
- ("Service providers", "Form submissions are delivered to our inbox by a third-party form-processing service, and the website is hosted by Vercel. Fonts are loaded from Google Fonts and Fontshare. These providers process data only as needed to provide their services."),
+ ("Service providers", "Form submissions are sent to our inbox through Google's email service (Gmail), and the website is hosted by Vercel. Fonts are loaded from Google Fonts and Fontshare. These providers process data only as needed to provide their services."),
  ("Cookies", "This website does not use advertising or tracking cookies. Your browser may store basic technical information needed to display the site."),
  ("How long we keep it", "We keep inquiry emails for as long as needed to respond and maintain our business records, and delete them when they are no longer needed."),
  ("Your rights", f"You can ask us to access, correct or delete the personal information you have sent us by emailing <a class=\"link navy\" href=\"mailto:{EMAIL}\">{EMAIL}</a>."),

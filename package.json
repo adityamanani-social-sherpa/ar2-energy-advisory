@@ -1,0 +1,11 @@
+{
+  "name": "ar2-energy-advisory",
+  "private": true,
+  "description": "Static site; /api/contact sends inquiries through Gmail SMTP.",
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
+  }
+}

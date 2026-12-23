@@ -246,16 +246,20 @@
       const done = () => { form.classList.add('sent'); $('.form-ok', form).focus({ preventScroll: true }); };
       // spam protection: hidden honeypot field + submissions faster than 3s are bots — pretend success, send nothing
       if (v('_honey') || Date.now() - started < 3000) { done(); return; }
-      const topic = sel.options[sel.selectedIndex].text;
       err.hidden = true; form.classList.add('sending'); $('.lbl', btn).textContent = 'Sending…';
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + form.dataset.to, {
+        // Sent to our own server function (api/contact.js), which emails info@ through Gmail SMTP
+        const r = await fetch(form.getAttribute('action'), {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: 'Website inquiry — ' + topic, _template: 'table', _captcha: 'false', _replyto: v('email'),
-            Name: v('name'), Email: v('email'), Organization: v('org') || '—', Phone: v('phone') || '—', 'Inquiring about': topic, Message: v('message') || '—' })
+          body: JSON.stringify({ name: v('name'), email: v('email'), org: v('org'), phone: v('phone'), type: v('type'),
+            message: form.elements.message.value, _honey: v('_honey'), _elapsed: Date.now() - started })
         });
         const data = await r.json().catch(() => ({}));
-        if (!r.ok || data.success === false || data.success === 'false') throw new Error(data.message || r.status);
+        if (r.status === 422 && data.fields) {   // server-side validation (same rules as above)
+          Object.keys(data.fields).forEach(n => form.elements[n]?.closest('.field')?.classList.add('err'));
+          $('.field.err input, .field.err select', form)?.focus(); return;
+        }
+        if (!r.ok || !data.ok) throw new Error(data.error || r.status);
         done();
       } catch (_) { err.hidden = false; }
       finally { form.classList.remove('sending'); $('.lbl', btn).textContent = 'Submit'; }
