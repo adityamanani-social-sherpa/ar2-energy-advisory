@@ -279,7 +279,7 @@ page("about.html","About Alvaro Ruiz | AR2 Energy Advisory","Executive, board di
 # Boardroom Experience — wording still being confirmed by the client; edit here.
 CURRENT_ROLES = [
  ("ThermaFuels | 2025–Present","Senior Executive Advisor, Advisory Board","Advises the leadership team on strategy, project development, financing and governance.","https://www.thermafuels.com","www.thermafuels.com"),
- ("Black2Green Solutions | 2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.","",""),
+ ("Black2Green | 2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.","",""),
 ]
 BOARD_ROLES = [
  ("Vertex Energy | 2013–2025","Ex Officio Board Director · Chief Strategy Officer","Contributed to corporate strategy, capital transactions, acquisitions and business transformation. Served as Proxy CEO during the company's Chapter 11 reorganization and transition to private equity ownership.","",""),
@@ -389,7 +389,7 @@ page("advisory-services.html","Advisory Services | AR2 Energy Advisory","Strateg
 
 # ================= EXPERIENCE =================
 ENT = [
- ("Black2Green Solutions","2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.",[]),
+ ("Black2Green","2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.",[]),
  ("Vertex Energy","2013–2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
   ["Led preferred equity raises and recapitalizations that strengthened liquidity and supported the company’s long-term strategy.","Initiated a marine fuels joint venture and directed due diligence and bidding for refinery acquisitions."]),
  ("Grupo FCC / FCC Environmental","2005–2013","SVP, Business Development &amp; Marketing, US | Regional Area Manager, Northern Spain","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
