@@ -238,10 +238,11 @@
       let ok = true;
       $$('[required]', form).forEach(inp => {
         const f = inp.closest('.field');
-        const valid = inp.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()) : inp.value.trim() !== '';
+        const val = inp.value.trim();
+        const valid = inp.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) : inp.type === 'tel' ? /^\+?[\d\s().-]{7,}$/.test(val) && val.replace(/\D/g, '').length >= 7 : val !== '';
         f.classList.toggle('err', !valid); if (!valid) ok = false;
       });
-      if (!ok) { $('.field.err input, .field.err select', form)?.focus(); return; }
+      if (!ok) { $('.field.err input, .field.err select, .field.err textarea', form)?.focus(); return; }
       const v = n => form.elements[n].value.trim();
       const done = () => { form.classList.add('sent'); $('.form-ok', form).focus({ preventScroll: true }); };
       // spam protection: hidden honeypot field + submissions faster than 3s are bots — pretend success, send nothing
@@ -257,7 +258,7 @@
         const data = await r.json().catch(() => ({}));
         if (r.status === 422 && data.fields) {   // server-side validation (same rules as above)
           Object.keys(data.fields).forEach(n => form.elements[n]?.closest('.field')?.classList.add('err'));
-          $('.field.err input, .field.err select', form)?.focus(); return;
+          $('.field.err input, .field.err select, .field.err textarea', form)?.focus(); return;
         }
         if (!r.ok || !data.ok) throw new Error(data.error || r.status);
         done();

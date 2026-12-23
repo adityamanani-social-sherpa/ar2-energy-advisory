@@ -513,9 +513,11 @@ a.ci:hover .ib{transform:translateY(-2px)}
 .field select.filled{color:var(--black)}
 .field .dd{position:absolute;right:8px;bottom:12px;width:24px;height:24px;pointer-events:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(193,213,233,.45)}
-.field.err input,.field.err select{border-color:#c0392b}
+.field.err input,.field.err select,.field.err textarea{border-color:#c0392b}
+.field label .req{color:#d92d20;margin-left:1px}
 .field .em{font-size:12px;line-height:14px;color:#c0392b;display:none}
 .field.err .em{display:block}
+.field.err .dd{bottom:34px}
 .form .btn{align-self:flex-start;--ring:var(--lgrey)}
 .form-ok{display:none;flex-direction:column;gap:12px;padding:24px;border-radius:8px;background:#fff;animation:tabin .6s var(--ease-out)}
 .form.sent .fields,.form.sent .btn{display:none}
