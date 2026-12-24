@@ -174,7 +174,7 @@ home = hero("hero-home","home-hero.jpg","",
     <div class="leader-copy">
       <div class="hdr stack g24" data-r><p class="eyebrow">ABOUT ALVARO</p><h2 class="h3">Experience that connects the boardroom to the real world.</h2></div>
       <p class="intro" data-r>Alvaro Ruiz is a board director and C-suite executive with more than 30 years of experience across energy, environmental services, telecom and industrial technology, in public companies, private equity–backed businesses and startups.</p>
-      <div class="body" data-r><p>As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, he helped lead the company’s transformation and multiple recapitalizations. When Vertex entered Chapter 11, he served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners. Earlier, at Grupo FCC, he led the integration of Hydrocarbon Recovery Services, acquired from Siemens, and served on the board of FCC Environmental USA.</p><p>Alvaro holds the NACD Directorship Certification, is a graduate of Columbia Business School's Corporate Governance Program and is a member of the Latino Corporate Directors Association. Born in Bilbao, Spain and based in The Woodlands, Texas, he is fully bilingual in English and Spanish.</p></div>
+      <div class="body" data-r><p>As Chief Strategy Officer and ex officio board member of Nasdaq-listed Vertex Energy, he helped lead the company’s transformation and multiple recapitalizations. When Vertex entered Chapter 11, he served as proxy CEO through the reorganization and the transition to private equity ownership, and was the only legacy executive retained by the new owners. Earlier, at Grupo FCC, he led the integration of Hydrocarbon Recovery Services, acquired from Siemens, and served on the board of FCC Environmental USA.</p><p>Alvaro holds the NACD Directorship Certification, is a graduate of Columbia Business School's Corporate Governance Program and is a member of the Latino Corporate Directors Association and the Private Directors Association. Born in Bilbao, Spain and based in The Woodlands, Texas, he is fully bilingual in English and Spanish.</p></div>
       <div data-r><a class="btn btn-sky" href="experience.html">Discover Alvaro's Experience</a></div>
     </div>
   </div>
@@ -269,7 +269,8 @@ about = f'''<section class="ab-hero">
     <div class="ebox tint" data-r style="--d:.1s"><p class="eyebrow">Governance &amp; Professional Certifications</p><div class="elist">
       <div class="eitem"><span class="elogo"><img src="img/logo-nacd.webp" alt="NACD" style="height:19px"></span><div><h3>National Association of Corporate Directors (NACD)</h3><p>NACD Directorship Certification.</p></div></div>
       <div class="eitem"><span class="elogo"><img src="img/logo-columbia.jpg" alt="Columbia Business School" style="height:22px"></span><div><h3>Columbia Business School</h3><p>Corporate Governance Program.</p></div></div>
-      <div class="eitem"><span class="elogo"><img src="img/logo-lcda.jpg" alt="LCDA" style="height:52px"></span><div><h3>Latino Corporate Directors Association</h3><p>Active Member.</p></div></div></div></div>
+      <div class="eitem"><span class="elogo"><img src="img/logo-lcda.jpg" alt="LCDA" style="height:52px"></span><div><h3>Latino Corporate Directors Association</h3><p>Active Member.</p></div></div>
+      <div class="eitem"><span class="elogo elogo-text" aria-hidden="true">PDA</span><div><h3>Private Directors Association</h3><p>Member.</p></div></div></div></div>
   </div>
 </div></section>
 ''' + cta("CONTINUE THE CONVERSATION","Experience brings perspective. The right perspective moves business forward.","Whether you are evaluating a potential board appointment, navigating a complex business decision or exploring a strategic opportunity, Alvaro brings an informed, independent perspective shaped by experience.","Get in Touch")
@@ -279,7 +280,7 @@ page("about.html","About Alvaro Ruiz | AR2 Energy Advisory","Executive, board di
 # Boardroom Experience — wording still being confirmed by the client; edit here.
 CURRENT_ROLES = [
  ("ThermaFuels | 2025–Present","Senior Executive Advisor, Advisory Board","Advises the leadership team on strategy, project development, financing and governance.","https://www.thermafuels.com","www.thermafuels.com"),
- ("Black2Green | 2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.","",""),
+ ("Black2Green Solutions | 2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.","",""),
 ]
 BOARD_ROLES = [
  ("Vertex Energy | 2013–2025","Ex Officio Board Director · Chief Strategy Officer","Contributed to corporate strategy, capital transactions, acquisitions and business transformation. Served as Proxy CEO during the company's Chapter 11 reorganization and transition to private equity ownership.","",""),
@@ -317,7 +318,7 @@ board = hero("hero-board","board-hero.jpg","INDEPENDENT BOARD SERVICE","Independ
 </div></section>
 <section class="wrap bio">
   <div class="left"><div class="stack g16" data-r><p class="eyebrow">PROFESSIONAL PROFILE</p><h2 class="h3" style="margin-top:8px">Experience across strategy, finance and governance.</h2><p class="lead">Alvaro combines senior operating experience with financial strategy, corporate governance and international business leadership.</p></div>
-    <ul class="blist" data-stagger><li>Executive MBA, IE Business School</li><li>Corporate Governance Program, Columbia Business School</li><li>NACD Directorship Certification</li><li>Master's in Marketing &amp; Sales Management, ESIC University</li><li>Bachelor's in Electrical &amp; Electronics Engineering, University of Valladolid</li><li>Member, Latino Corporate Directors Association</li></ul>
+    <ul class="blist" data-stagger><li>Executive MBA, IE Business School</li><li>Corporate Governance Program, Columbia Business School</li><li>NACD Directorship Certification</li><li>Master's in Marketing &amp; Sales Management, ESIC University</li><li>Bachelor's in Electrical &amp; Electronics Engineering, University of Valladolid</li><li>Member, Latino Corporate Directors Association</li><li>Member, Private Directors Association</li></ul>
     <p class="footnote bnote">Board roles and advisory engagements are kept separate to protect independence and avoid conflicts of interest.</p></div>
   <div class="zoom bportrait" data-r="scale"><img src="img/portrait-home.webp" alt="Alvaro Ruiz" loading="lazy"></div>
 </section>
@@ -389,7 +390,8 @@ page("advisory-services.html","Advisory Services | AR2 Energy Advisory","Strateg
 
 # ================= EXPERIENCE =================
 ENT = [
- ("Black2Green","2025–Present","Member, Board of Advisors","Advises the company on strategy, project financing and governance as it grows.",[]),
+ ("AR2 Energy Advisory","2025–Present","Founder &amp; Managing Director","Founded AR2 Energy Advisory to provide independent board service and strategic advisory on energy, cross-border expansion, transactions and interim leadership. Current advisory roles:",
+  ["ThermaFuels – Senior Executive Advisor, Advisory Board","Black2Green Solutions – Member, Board of Advisors"]),
  ("Vertex Energy","2013–2025","Chief Strategy Officer | Proxy CEO (2024–2025)","Led corporate strategy, capital transactions, acquisitions and business transformation for a publicly traded specialty refiner and marketer.",
   ["Led preferred equity raises and recapitalizations that strengthened liquidity and supported the company’s long-term strategy.","Initiated a marine fuels joint venture and directed due diligence and bidding for refinery acquisitions."]),
  ("Grupo FCC / FCC Environmental","2005–2013","SVP, Business Development &amp; Marketing, US | Regional Area Manager, Northern Spain","Led operational restructuring in Spain before moving to the US to develop the company's environmental and industrial services business.",
@@ -438,10 +440,10 @@ contact = f'''<section class="wrap contact">
     <div class="fields">
       <div class="frow"><div class="field"><label for="f-name">Full Name<span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" placeholder="Your name here" autocomplete="name" required><span class="em">Please enter your name</span></div>
         <div class="field"><label for="f-org">Organization <span>(optional)</span></label><input id="f-org" name="org" placeholder="Enter company name" autocomplete="organization"></div></div>
-      <div class="frow"><div class="field"><label for="f-phone">Phone number<span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel" required><span class="em">Please enter a valid phone number</span></div>
+      <div class="frow"><div class="field"><label for="f-phone">Phone number <span>(optional)</span></label><input id="f-phone" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel"></div>
         <div class="field"><label for="f-email">Email<span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" placeholder="Enter email address" autocomplete="email" required><span class="em">Please enter a valid email</span></div></div>
       <div class="field"><label for="f-type">I’m inquiring about<span class="req" aria-hidden="true">*</span></label><select id="f-type" name="type" required><option value="">Select an option</option>{"".join(f'<option value="{v}">{t}</option>' for v,t in OPTS)}</select><img class="dd" src="icons/dropdown.svg" alt=""><span class="em">Please select an option</span></div>
-      <div class="field"><label for="f-msg">Message<span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" placeholder="Any additional information you’d like us to know..." required></textarea><span class="em">Please enter a message</span></div>
+      <div class="field"><label for="f-msg">Message <span>(optional)</span></label><textarea id="f-msg" name="message" placeholder="Any additional information you’d like us to know..."></textarea></div>
       <div class="hp" aria-hidden="true"><label for="f-hp">Leave this field empty</label><input id="f-hp" name="_honey" tabindex="-1" autocomplete="off"></div>
     </div>
     <p class="form-err" role="alert" hidden>Sorry, your message could not be sent. Please try again or email <a class="link navy" href="mailto:{EMAIL}">{EMAIL}</a>.</p>

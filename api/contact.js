@@ -29,7 +29,7 @@ function readBody(req) {
 
 function buildEmail(d) {
   const rows = [
-    ['Name', d.name], ['Email', d.email], ['Organization', d.org || '—'], ['Phone', d.phone], ['Inquiring about', d.topic],
+    ['Name', d.name], ['Email', d.email], ['Organization', d.org || '—'], ['Phone', d.phone || '—'], ['Inquiring about', d.topic],
   ];
   const text = [
     'New inquiry from the AR2 Energy Advisory website', '',
@@ -77,15 +77,13 @@ module.exports = async (req, res) => {
   if (!d.name) fields.name = 'required';
   if (!EMAIL_RE.test(d.email)) fields.email = 'invalid';
   if (!TOPICS[d.type]) fields.type = 'required';
-  if (!/^\+?[\d\s().-]{7,}$/.test(d.phone) || d.phone.replace(/\D/g, '').length < 7) fields.phone = 'invalid';
-  if (!d.message) fields.message = 'required';
   if (Object.keys(fields).length) return res.status(422).json({ ok: false, error: 'validation', fields });
   d.topic = TOPICS[d.type];
 
   const { html, text } = buildEmail(d);
   const result = await sendMail({
     replyTo: { name: d.name, address: d.email }, // the visitor goes in Reply-To only, never in From
-    subject: `Website inquiry — ${d.topic} — ${d.name}`,
+    subject: `[AR2] New inquiry – ${d.topic}`,
     html,
     text,
   });

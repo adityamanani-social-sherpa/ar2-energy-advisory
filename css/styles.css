@@ -922,3 +922,4 @@ a.ci:hover .ib{transform:translateY(-2px)}
   .ctrls .arrows button,.pctrls .arrows button{width:22px;height:22px}
 }
 .form-note .link,.form-err .link{font-size:inherit}
+.elogo-text{background:#fff;border-radius:4px;place-items:center;font-weight:700;font-size:18px;letter-spacing:1px;color:var(--navy)}
